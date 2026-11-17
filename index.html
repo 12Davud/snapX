@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>snapX | Photography Community</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="index-style.css">
+    <script src="index.js" defer></script>
+</head>
+
+<body id="top">
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="#top" class="logo">snap<span>X</span></a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+
+            
+            <div class="nav-item">
+    <a href="library.html" class="nav-trigger">
+        My Library
+    </a>
+</div>
+
+            <div class="nav-item dropdown">
+
+                <button
+                    type="button"
+                    class="nav-trigger active"
+                    aria-expanded="false"
+                >
+                    Discover
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </button>
+
+                <div class="dropdown-menu">
+
+                    <div class="dropdown-heading">
+                        <span>DISCOVER</span>
+                        <p>Find something inspiring.</p>
+                    </div>
+
+                    <a href="#discover">
+                        <i class="fa-regular fa-compass" aria-hidden="true"></i>
+                        <div>
+                            <strong>Discover Photography</strong>
+                            <small>Explore the community gallery</small>
+                        </div>
+                    </a>
+
+                    <a href="#trending">
+                        <i class="fa-solid fa-fire" aria-hidden="true"></i>
+                        <div>
+                            <strong>Trending Photos</strong>
+                            <small>Popular photography right now</small>
+                        </div>
+                    </a>
+
+                    <a href="#latest">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        <div>
+                            <strong>Latest Uploads</strong>
+                            <small>Fresh work from the community</small>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="nav-item dropdown">
+
+                <button
+                    type="button"
+                    class="nav-trigger"
+                    aria-expanded="false"
+                >
+                    Explore
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </button>
+
+                <div class="dropdown-menu explore-menu">
+
+                    <div class="dropdown-heading">
+                        <span>EXPLORE PHOTOGRAPHY</span>
+                        <p>Discover different perspectives.</p>
+                    </div>
+
+                    <div class="dropdown-grid">
+                        <a href="culture.html" class="nav-trigger">Culture</a>
+                        <a href="explore.html#street">Street</a>
+                        <a href="explore.html#portraits">Portraits</a>
+                        <a href="explore.html#architecture">Architecture</a>
+                        <a href="explore.html#fashion">Fashion</a>
+                        <a href="explore.html#nature">Nature</a>
+                        <a href="explore.html#documentary">Documentary</a>
+                        
+                    </div>
+
+                    <a href="explore.html#all" class="dropdown-footer">
+                        Explore all categories
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="nav-item dropdown">
+
+                <button
+                    type="button"
+                    class="nav-trigger"
+                    aria-expanded="false"
+                >
+                    Community
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </button>
+
+                <div class="dropdown-menu">
+
+                    <div class="dropdown-heading">
+                        <span>OUR COMMUNITY</span>
+                        <p>Connect with visual storytellers.</p>
+                    </div>
+
+                    <a href="community.html#photographers">
+                        <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                        <div>
+                            <strong>Photographers</strong>
+                            <small>Meet creative photographers</small>
+                        </div>
+                    </a>
+
+                    <a href="community.html#collections">
+                        <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                        <div>
+                            <strong>Collections</strong>
+                            <small>Explore curated photography</small>
+                        </div>
+                    </a>
+
+                    <a href="community.html#featured-members">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                        <div>
+                            <strong>Featured Members</strong>
+                            <small>Meet inspiring community members</small>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <a href="challenge.html" class="simple-link">
+    Challenges
+</a>
+
+
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+
+                <input
+                    id="headerSearch"
+                    type="search"
+                    placeholder="Search photos..."
+                    aria-label="Search photographs"
+                >
+            </div>
+
+            <button
+                type="button"
+                class="icon-btn"
+                aria-label="Notifications"
+            >
+                <i class="fa-regular fa-bell" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="join-btn" id="accountButton">
+                Join snapX
+            </button>
+
+            <button type="button" class="upload-btn" id="uploadButton">
+                Upload ↗
+            </button>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="navLinks"
+            >
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- COMPACT HERO -->
+
+        <section class="hero hero-compact" aria-labelledby="heroTitle">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    A COMMUNITY OF VISUAL STORYTELLERS
+                </span>
+
+                <h1 id="heroTitle">
+                    See the world.<br>
+                    Capture your <span>perspective.</span>
+                </h1>
+
+                <p>
+                    Discover inspiring photography and connect
+                    with visual storytellers.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#discover" class="primary-btn">
+                        Explore Photography
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                    <a
+                        href="community.html#photographers"
+                        class="secondary-btn"
+                    >
+                        Join the Community
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="focus-art" aria-hidden="true">
+
+                <div class="focus-frame">
+
+                    <span class="focus-corner corner-tl"></span>
+                    <span class="focus-corner corner-tr"></span>
+                    <span class="focus-corner corner-bl"></span>
+                    <span class="focus-corner corner-br"></span>
+
+                    <span class="focus-grid"></span>
+
+                    <div class="focus-target">
+                        <span class="focus-ring"></span>
+                        <span class="focus-cross"></span>
+                    </div>
+
+                    <span class="focus-shutter"></span>
+
+                    <span class="focus-status">
+                        <span></span> CREATIVE FOCUS
+                    </span>
+
+                    <div class="focus-captions">
+                        <span>Find your frame.</span>
+                        <span>Capture your perspective.</span>
+                        <span>Share your story.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DISCOVERY: 60 PHOTO CARDS -->
+
+        <section
+            class="section discover"
+            id="discover"
+            aria-labelledby="discoverTitle"
+        >
+
+            <div class="discovery-intro">
+
+                <h2 id="discoverTitle">
+                    Discover a different perspective.
+                </h2>
+
+                <p>
+                    Explore photography. Meet its creators.
+                    Share your own vision.
+                </p>
+
+            </div>
+
+            <div class="discovery-toolbar">
+
+                <div class="discovery-top">
+
+                    <div
+                        class="feed-tabs"
+                        id="feedTabs"
+                        role="group"
+                        aria-label="Discovery feed"
+                    ></div>
+
+                    <label class="discover-search">
+
+                        <span class="sr-only">Search photographs</span>
+
+                        <input
+                            id="discoverSearch"
+                            type="search"
+                            placeholder="Search photographs or creators..."
+                        >
+
+                    </label>
+
+                </div>
+
+                <div class="discovery-bottom">
+
+                    <div
+                        class="category-tabs"
+                        id="categoryTabs"
+                        role="group"
+                        aria-label="Photography categories"
+                    ></div>
+
+                    <div class="discovery-actions">
+
+                        <label class="sort-label">
+
+                            <span class="sr-only">Sort photographs</span>
+
+                            <select id="sortPhotos">
+                                <option value="recommended">
+                                    Sort: Recommended
+                                </option>
+                                <option value="latest">
+                                    Sort: Latest
+                                </option>
+                                <option value="popular">
+                                    Sort: Most liked
+                                </option>
+                            </select>
+
+                        </label>
+
+                        <button
+                            type="button"
+                            class="filter-button"
+                            id="filterButton"
+                        >
+                            Filters <span id="filterCount"></span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p
+                class="discovery-status"
+                id="discoveryStatus"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <div class="discovery-grid" id="discoveryGrid"></div>
+
+            <div
+                class="discovery-empty"
+                id="discoveryEmpty"
+                hidden
+            >
+
+                <h3>No photographs to show yet</h3>
+
+                <p id="emptyDescription"></p>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="resetDiscovery"
+                >
+                    Reset discovery
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-button"
+                    id="findCreators"
+                >
+                    Find photographers
+                </button>
+
+            </div>
+
+            <p class="discovery-demo">
+                Demo photography and creator profiles.
+                Likes, saves, and follows stay in this browser.
+                Uploads last for this visit.
+            </p>
+
+        </section>
+
+
+        <!-- TRENDING: KEPT BELOW DISCOVERY -->
+
+        <section class="section trending" id="trending">
+
+            <div class="section-heading">
+
+                <h2><span></span> Trending on snapX</h2>
+
+                <a href="trending-in-snapx.html">
+                    View all
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+
+            </div>
+
+            <div class="photo-grid">
+
+                <article class="photo-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600"
+                        alt="City photography"
+                        loading="lazy"
+                    >
+
+                    <button class="save-btn" aria-label="Save photograph">
+                        <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="photo-info">
+                        <span>@lensbydavid</span>
+
+                        <button class="like-btn">
+                            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            12.4K
+                        </button>
+                    </div>
+
+                </article>
+
+                <article class="photo-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600"
+                        alt="Architecture"
+                        loading="lazy"
+                    >
+
+                    <button class="save-btn" aria-label="Save photograph">
+                        <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="photo-info">
+                        <span>@nina_visuals</span>
+
+                        <button class="like-btn">
+                            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            8.7K
+                        </button>
+                    </div>
+
+                </article>
+
+                <article class="photo-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600"
+                        alt="Sunset photography"
+                        loading="lazy"
+                    >
+
+                    <button class="save-btn" aria-label="Save photograph">
+                        <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="photo-info">
+                        <span>@k_motion</span>
+
+                        <button class="like-btn">
+                            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            15.3K
+                        </button>
+                    </div>
+
+                </article>
+
+                <article class="photo-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600"
+                        alt="Nature photography"
+                        loading="lazy"
+                    >
+
+                    <button class="save-btn" aria-label="Save photograph">
+                        <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="photo-info">
+                        <span>@naturelens</span>
+
+                        <button class="like-btn">
+                            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            11.2K
+                        </button>
+                    </div>
+
+                </article>
+
+                <article class="photo-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600"
+                        alt="Portrait"
+                        loading="lazy"
+                    >
+
+                    <button class="save-btn" aria-label="Save photograph">
+                        <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="photo-info">
+                        <span>@visualsbytemi</span>
+
+                        <button class="like-btn">
+                            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            9.1K
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- LATEST UPLOADS -->
+
+        <section class="section latest" id="latest">
+
+            <div class="section-heading">
+                <h2><span></span> Fresh from the Community</h2>
+                <a href="#discover">Explore uploads →</a>
+            </div>
+
+            <p class="section-description">
+                Discover new perspectives shared by photographers.
+            </p>
+
+            <div class="latest-gallery">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600"
+                    alt="Landscape"
+                    loading="lazy"
+                >
+
+                <img
+                    src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600"
+                    alt="Portrait"
+                    loading="lazy"
+                >
+
+                <img
+                    src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=600"
+                    alt="Architecture"
+                    loading="lazy"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+
+        <section class="section categories" id="categories">
+
+            <div class="section-heading">
+                <h2><span></span> Discover by Category</h2>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="explore.html#street" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=400"
+                        alt=""
+                        loading="lazy"
+                    >
+                    <span>Street</span>
+                </a>
+
+                <a href="explore.html#portraits" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400"
+                        alt=""
+                        loading="lazy"
+                    >
+                    <span>Portraits</span>
+                </a>
+
+                <a href="explore.html#architecture" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=400"
+                        alt=""
+                        loading="lazy"
+                    >
+                    <span>Architecture</span>
+                </a>
+
+                <a href="explore.html#fashion" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=400"
+                        alt=""
+                        loading="lazy"
+                    >
+                    <span>Fashion</span>
+                </a>
+
+                <a href="explore.html#nature" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400"
+                        alt=""
+                        loading="lazy"
+                    >
+                    <span>Nature</span>
+                </a>
+
+                <a href="explore.html#documentary" class="category-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400"
+                        alt=""
+                        loading="lazy"
+                    >
+                    <span>Documentary</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SPOTLIGHT -->
+
+        <section class="section spotlight" id="spotlight">
+
+            <div class="spotlight-content">
+
+                <h2><span></span> Photographer Spotlight</h2>
+
+                <div class="photographer">
+
+                    <img
+                        class="photographer-image"
+                        src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700"
+                        alt="Featured photographer"
+                        loading="lazy"
+                    >
+
+                    <div class="photographer-details">
+
+                        <h3>
+                            Oluwwafemi David
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        </h3>
+
+                        <small>Visual Storyteller · Lagos, NG</small>
+
+                        <p>
+                            Capturing the beauty in everyday life —
+                            from bustling streets to quiet moments.
+                        </p>
+
+                        <button class="follow-btn">Follow +</button>
+
+                        <div class="mini-gallery">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=200"
+                                alt="Architecture portfolio sample"
+                                loading="lazy"
+                            >
+
+                            <img
+                                src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=200"
+                                alt="Sunset portfolio sample"
+                                loading="lazy"
+                            >
+
+                            <img
+                                src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=200"
+                                alt="City portfolio sample"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="challenge" id="challenge">
+
+                <div class="challenge-content">
+
+                    <small>THIS WEEK'S CHALLENGE</small>
+
+                    <h2>
+                        Life in<br>
+                        <span>Motion.</span>
+                    </h2>
+
+                    <p>
+                        Capture movement, emotion,
+                        and everyday moments.
+                    </p>
+
+                    <a
+                        href="community.html#challenge"
+                        class="challenge-btn"
+                    >
+                        Participate Now
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COLLECTIONS -->
+
+        <section class="section collections" id="collections">
+
+            <div class="section-heading">
+
+                <h2><span></span> Curated Collections</h2>
+
+                <a href="community.html#collections">
+                    Explore collections →
+                </a>
+
+            </div>
+
+            <p class="section-description">
+                A collection of perspectives worth remembering.
+            </p>
+
+            <div class="collection-grid">
+
+                <div class="collection-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700"
+                        alt="Mountain landscape"
+                        loading="lazy"
+                    >
+                    <div>
+                        <span>12 PHOTOGRAPHS</span>
+                        <h3>Beyond the Horizon</h3>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700"
+                        alt="Portrait photograph"
+                        loading="lazy"
+                    >
+                    <div>
+                        <span>18 PHOTOGRAPHS</span>
+                        <h3>Human Expressions</h3>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=700"
+                        alt="Geometric architecture"
+                        loading="lazy"
+                    >
+                    <div>
+                        <span>9 PHOTOGRAPHS</span>
+                        <h3>Urban Geometry</h3>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+<!-- ================= SNAPX FOOTER ================= -->
+
+<footer class="snapx-footer">
+
+    <div class="snapx-footer-main">
+
+        <!-- BRAND -->
+
+        <div class="snapx-footer-brand">
+
+            <a href="index.html" class="snapx-footer-logo">
+                snap<span>X</span>
+            </a>
+
+            <p>
+                Different lenses.<br>
+                Shared passion.
+            </p>
+
+            <span class="snapx-footer-tagline">
+                A community of visual storytellers.
+            </span>
+
+        </div>
+
+
+        <!-- DISCOVER -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Discover photography"
+        >
+
+            <h3>Discover</h3>
+
+            <a href="index.html#discover">
+                Find Inspiration
+            </a>
+
+            <a href="index.html#trending">
+                Trending Photos
+            </a>
+
+            <a href="index.html#latest">
+                Latest Uploads
+            </a>
+
+            <a href="explore.html#all">
+                Explore All Categories
+            </a>
+
+            <a href="explore.html#street">
+                Street Photography
+            </a>
+
+            <a href="explore.html#portraits">
+                Portrait Photography
+            </a>
+
+            <a href="explore.html#nature">
+                Nature Photography
+            </a>
+
+        </nav>
+
+
+        <!-- COMMUNITY -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Snapx community"
+        >
+
+            <h3>Community</h3>
+
+            <a href="community.html#photographers">
+                Meet Photographers
+            </a>
+
+            <a href="community.html#featured-members">
+                Featured Members
+            </a>
+
+            <a href="community.html#spotlight">
+                Member Spotlight
+            </a>
+
+            <a href="community.html#collections">
+                Curated Collections
+            </a>
+
+        </nav>
+
+
+        <!-- CAMPAIGNS -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Photography campaigns"
+        >
+
+            <h3>Campaigns</h3>
+
+            <a href="challenges.html">
+                Explore Challenges
+            </a>
+
+            <a href="challenges.html#campaign=life-in-motion">
+                Monthly Showcase
+            </a>
+
+            <a href="challenges.html#campaign=mountain-mood">
+                Edit Lab
+            </a>
+
+            <a href="challenges.html#campaign=my-neighbourhood">
+                Photo Story
+            </a>
+
+            <a href="challenges.html#campaign=one-colour">
+                Creative Sprint
+            </a>
+
+            <a href="challenges.html#campaign=october-light">
+                Sample Winners
+            </a>
+
+        </nav>
+
+
+        <!-- HELP -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Campaign help"
+        >
+
+            <h3>Getting Started</h3>
+
+            <a href="challenges.html#how-it-works">
+                How Campaigns Work
+            </a>
+
+            <a href="challenges.html#campaign=life-in-motion">
+                Submission Guidelines
+            </a>
+
+            <a href="challenges.html#faq">
+                Voting & Participation
+            </a>
+
+            <a href="challenges.html#faq">
+                Image Ownership
+            </a>
+
+            <a href="challenges.html#faq">
+                Help & FAQ
+            </a>
+
+        </nav>
+
+    </div>
+
+
+    <!-- BOTTOM BAR -->
+
+    <div class="snapx-footer-bottom">
+
+        <p>
+            © 2026 snapX. All rights reserved.
+        </p>
+
+        <span>
+            Photography. Creativity. Community.
+        </span>
+
+        <a href="#top">
+            Back to top ↑
+        </a>
+
+    </div>
+
+</footer>
+
+
+    <!-- SHARED DIALOG -->
+
+    <dialog id="siteDialog" aria-labelledby="siteDialogTitle">
+
+        <div class="dialog-heading">
+
+            <h2 id="siteDialogTitle"></h2>
+
+            <button
+                type="button"
+                id="closeSiteDialog"
+                aria-label="Close dialog"
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <div id="siteDialogBody"></div>
+
+    </dialog>
+
+    <p
+        class="site-notice"
+        id="siteNotice"
+        role="status"
+        aria-live="polite"
+    ></p>
+
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Community | snapX</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="community.css">
+
+    <script src="community.js" defer></script>
+    <link rel="stylesheet" href="shared-header.css">
+</head>
+
+<body id="top">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            snap<span>X</span>
+        </a>
+
+        <nav aria-label="Community navigation">
+            <a href="#photographers">Photographers</a>
+            <a href="#featured-members">Featured Members</a>
+            <a href="#collections">Collections</a>
+            <a href="#challenge">Challenges</a>
+        </nav>
+
+        <a href="index.html" class="home-link">
+            ← Home
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">
+                    THE SNAPX COMMUNITY
+                </p>
+
+                <h1>
+                    Different lenses.<br>
+                    <span>Shared passion.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Meet the people behind the photographs.
+                    Discover fresh perspectives, learn something new,
+                    and find your next creative challenge.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a
+                        href="#photographers"
+                        class="button lime"
+                    >
+                        Meet the photographers ↗
+                    </a>
+
+                    <a
+                        href="#featured-members"
+                        class="button outline"
+                    >
+                        Featured members
+                    </a>
+
+                </div>
+
+                <div class="hero-tags">
+                    <span>Discover talent</span>
+                    <span>Share perspectives</span>
+                    <span>Grow together</span>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <img
+                    src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1000&q=80"
+                    alt="A photographer holding a camera"
+                >
+
+                <div class="hero-caption">
+                    <span>BEHIND EVERY FRAME</span>
+                    <strong>There’s a storyteller.</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PHOTOGRAPHERS -->
+
+        <section class="section" id="photographers">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        FIND YOUR PEOPLE
+                    </p>
+
+                    <h2>Meet the photographers</h2>
+                </div>
+
+                <p class="section-description">
+                    Different styles. Something to learn from each.
+                </p>
+
+            </div>
+
+            <div class="discovery-tools">
+
+                <label class="search">
+
+                    <span class="sr-only">
+                        Search photographers by name, specialty, or location
+                    </span>
+
+                    <input
+                        type="search"
+                        id="photographerSearch"
+                        placeholder="Search name, specialty or location..."
+                    >
+
+                </label>
+
+                <div
+                    class="filters"
+                    id="specialtyFilters"
+                    role="group"
+                    aria-label="Filter photographers by specialty"
+                ></div>
+
+            </div>
+
+            <p
+                class="result-count"
+                id="resultCount"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <div
+                class="photographer-grid"
+                id="photographerGrid"
+            ></div>
+
+            <div
+                class="empty-state"
+                id="emptyState"
+                hidden
+            >
+
+                <h3>No photographers found</h3>
+
+                <p>
+                    Try a different name, location, or specialty.
+                </p>
+
+                <button
+                    type="button"
+                    class="button dark"
+                    id="resetSearch"
+                >
+                    Reset search
+                </button>
+
+            </div>
+
+            <p class="sample-note">
+                Community preview with fictional profiles, sample guides,
+                and stock photographs.
+            </p>
+
+        </section>
+
+
+        <!-- FEATURED MEMBERS -->
+
+        <section
+            class="section featured-section"
+            id="featured-members"
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        COMMUNITY HIGHLIGHTS
+                    </p>
+
+                    <h2>Featured members</h2>
+                </div>
+
+                <p class="section-description">
+                    Get to know a few of the creatives bringing
+                    fresh perspectives to the community.
+                </p>
+
+            </div>
+
+            <div
+                class="featured-member-grid"
+                id="featuredMemberGrid"
+            ></div>
+
+        </section>
+
+
+        <!-- MEMBER SPOTLIGHT -->
+
+        <section class="spotlight" id="spotlight">
+
+            <div class="spotlight-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80"
+                    alt="Sample portrait for the member spotlight"
+                    loading="lazy"
+                >
+
+                <span>MEMBER SPOTLIGHT</span>
+
+            </div>
+
+            <div class="spotlight-copy">
+
+                <p class="eyebrow">
+                    THE PEOPLE BEHIND THE PERSPECTIVE
+                </p>
+
+                <h2>
+                    Finding stories<br>
+                    in everyday life.
+                </h2>
+
+                <p class="spotlight-name">
+                    Oluwafemi David
+                    <span>· Lagos, Nigeria</span>
+                </p>
+
+                <p>
+                    In this sample spotlight, Oluwafemi explores quiet
+                    expressions, busy streets, and the details we
+                    often walk past. His approach starts with
+                    curiosity and a little patience.
+                </p>
+
+                <blockquote>
+                    “Sometimes the best photograph starts with
+                    stopping to notice what everyone else is
+                    rushing past.”
+                </blockquote>
+
+                <button
+                    type="button"
+                    class="button lime"
+                    id="spotlightProfile"
+                >
+                    Explore Oluwafemi’s profile ↗
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- COLLECTIONS -->
+
+        <section class="section" id="collections">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        PERSPECTIVES, COLLECTED
+                    </p>
+
+                    <h2>Worth a closer look</h2>
+                </div>
+
+                <p class="section-description">
+                    Small collections with a shared point of view.
+                </p>
+
+            </div>
+
+            <div
+                class="collection-grid"
+                id="collectionGrid"
+            ></div>
+
+        </section>
+
+
+        <!-- WEEKLY CHALLENGE -->
+
+        <section class="challenge" id="challenge">
+
+            <div class="challenge-copy">
+
+                <p class="eyebrow">
+                    YOUR NEXT CREATIVE CHALLENGE
+                </p>
+
+                <h2>
+                    Life in<br>
+                    <span>Motion.</span>
+                </h2>
+
+                <p>
+                    A passing train. A dancer mid-step.
+                    A busy crossing. Explore how a still
+                    photograph can tell a moving story.
+                </p>
+
+                <div class="challenge-meta">
+
+                    <span>
+                        THEME
+                        <strong>Movement</strong>
+                    </span>
+
+                    <span>
+                        FORMAT
+                        <strong>One photograph</strong>
+                    </span>
+
+                    <span>
+                        DEADLINE
+                        <strong>Announced at launch</strong>
+                    </span>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="button lime"
+                    id="challengeDetails"
+                >
+                    View challenge brief ↗
+                </button>
+
+            </div>
+
+            <img
+                src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=80"
+                alt="A city scene inspiring the Life in Motion challenge"
+                loading="lazy"
+            >
+
+        </section>
+
+
+        <aside class="community-note">
+
+            <strong>A little respect goes a long way.</strong>
+
+            Celebrate original work, credit photographers,
+            and keep feedback thoughtful and constructive.
+
+        </aside>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <!-- ================= SNAPX FOOTER ================= -->
+
+<footer class="snapx-footer">
+
+    <div class="snapx-footer-main">
+
+        <!-- BRAND -->
+
+        <div class="snapx-footer-brand">
+
+            <a href="index.html" class="snapx-footer-logo">
+                snap<span>X</span>
+            </a>
+
+            <p>
+                Different lenses.<br>
+                Shared passion.
+            </p>
+
+            <span class="snapx-footer-tagline">
+                A community of visual storytellers.
+            </span>
+
+        </div>
+
+
+        <!-- DISCOVER -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Discover photography"
+        >
+
+            <h3>Discover</h3>
+
+            <a href="index.html#discover">
+                Find Inspiration
+            </a>
+
+            <a href="index.html#trending">
+                Trending Photos
+            </a>
+
+            <a href="index.html#latest">
+                Latest Uploads
+            </a>
+
+            <a href="explore.html#all">
+                Explore All Categories
+            </a>
+
+            <a href="explore.html#street">
+                Street Photography
+            </a>
+
+            <a href="explore.html#portraits">
+                Portrait Photography
+            </a>
+
+            <a href="explore.html#nature">
+                Nature Photography
+            </a>
+
+        </nav>
+
+
+        <!-- COMMUNITY -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Snapx community"
+        >
+
+            <h3>Community</h3>
+
+            <a href="community.html#photographers">
+                Meet Photographers
+            </a>
+
+            <a href="community.html#featured-members">
+                Featured Members
+            </a>
+
+            <a href="community.html#spotlight">
+                Member Spotlight
+            </a>
+
+            <a href="community.html#collections">
+                Curated Collections
+            </a>
+
+        </nav>
+
+
+        <!-- CAMPAIGNS -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Photography campaigns"
+        >
+
+            <h3>Campaigns</h3>
+
+            <a href="challenges.html">
+                Explore Challenges
+            </a>
+
+            <a href="challenges.html#campaign=life-in-motion">
+                Monthly Showcase
+            </a>
+
+            <a href="challenges.html#campaign=mountain-mood">
+                Edit Lab
+            </a>
+
+            <a href="challenges.html#campaign=my-neighbourhood">
+                Photo Story
+            </a>
+
+            <a href="challenges.html#campaign=one-colour">
+                Creative Sprint
+            </a>
+
+            <a href="challenges.html#campaign=october-light">
+                Sample Winners
+            </a>
+
+        </nav>
+
+
+        <!-- HELP -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Campaign help"
+        >
+
+            <h3>Getting Started</h3>
+
+            <a href="challenges.html#how-it-works">
+                How Campaigns Work
+            </a>
+
+            <a href="challenges.html#campaign=life-in-motion">
+                Submission Guidelines
+            </a>
+
+            <a href="challenges.html#faq">
+                Voting & Participation
+            </a>
+
+            <a href="challenges.html#faq">
+                Image Ownership
+            </a>
+
+            <a href="challenges.html#faq">
+                Help & FAQ
+            </a>
+
+        </nav>
+
+    </div>
+
+
+    <!-- BOTTOM BAR -->
+
+    <div class="snapx-footer-bottom">
+
+        <p>
+            © 2026 snapX. All rights reserved.
+        </p>
+
+        <span>
+            Photography. Creativity. Community.
+        </span>
+
+        <a href="#top">
+            Back to top ↑
+        </a>
+
+    </div>
+
+</footer>
+
+
+    <!-- SHARED PREVIEW DIALOG -->
+
+    <dialog
+        id="previewDialog"
+        aria-labelledby="dialogTitle"
+    >
+
+        <div class="dialog-header">
+
+            <p
+                class="eyebrow"
+                id="dialogLabel"
+            ></p>
+
+            <button
+                type="button"
+                class="close-button"
+                id="closeDialog"
+                aria-label="Close preview"
+                autofocus
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <h2 id="dialogTitle"></h2>
+
+        <div id="dialogContent"></div>
+
+    </dialog>
+
+
+    <!-- STATUS MESSAGE -->
+
+    <p
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></p>
+
+
+<script src="shared-header.js" defer></script>
+</body>
+
+</html>

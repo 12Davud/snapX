@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>Photographer | snapX</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="profile.css">
+    <script src="profile.js" defer></script>
+</head>
+
+<body id="top">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-group">
+            <button
+                id="menuButton"
+                class="icon-button"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="navigationDrawer"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <a href="index.html" class="logo">
+                snap<span>X</span>
+            </a>
+        </div>
+
+        <div class="header-group">
+            <button
+                id="searchButton"
+                class="icon-button"
+                type="button"
+                aria-label="Open search"
+                aria-expanded="false"
+                aria-controls="searchPanel"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                </svg>
+            </button>
+
+            <button
+                id="profileButton"
+                class="profile-avatar"
+                type="button"
+                aria-label="Open demo profile"
+            >
+                ?
+            </button>
+        </div>
+
+        <div id="searchPanel" class="search-panel" hidden>
+            <form id="searchForm" role="search">
+                <label for="profileSearch" class="sr-only">
+                    Search this photographer’s photos and guides
+                </label>
+
+                <input
+                    id="profileSearch"
+                    type="search"
+                    placeholder="Search photos or guides..."
+                >
+
+                <button class="button dark small" type="submit">
+                    Search
+                </button>
+
+                <button
+                    id="closeSearch"
+                    class="icon-button"
+                    type="button"
+                    aria-label="Close search"
+                >
+                    ✕
+                </button>
+            </form>
+
+            <p id="searchStatus" role="status"></p>
+        </div>
+    </header>
+
+    <main class="profile-main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="community.html">Community</a>
+            <span aria-hidden="true">/</span>
+            <span id="breadcrumbName" aria-current="page">
+                Photographer
+            </span>
+        </nav>
+
+        <p class="demo-note">
+            COMMUNITY PREVIEW · Fictional profiles and stock example photos.
+        </p>
+
+        <!-- UNKNOWN PROFILE -->
+        <section id="missingProfile" hidden>
+            <h1>Photographer not found.</h1>
+            <p>Choose a photographer from the Community page.</p>
+
+            <a class="button dark" href="community.html">
+                Back to Community ↗
+            </a>
+        </section>
+
+        <div id="profileContent">
+
+            <!-- PROFILE INTRODUCTION -->
+            <section
+                class="profile-hero"
+                aria-labelledby="photographerName"
+            >
+                <div
+                    class="photographer-avatar"
+                    id="photographerAvatar"
+                    aria-hidden="true"
+                ></div>
+
+                <div class="profile-information">
+                    <p class="eyebrow" id="photographerSpecialty"></p>
+
+                    <h1 id="photographerName"></h1>
+
+                    <p class="profile-handle" id="photographerHandle"></p>
+
+                    <p class="profile-bio" id="photographerBio"></p>
+
+                    <div class="profile-tags" id="profileTags"></div>
+
+                    <p class="profile-detail" id="photographerEquipment"></p>
+                    <p class="profile-detail" id="photographerExperience"></p>
+                    <p class="profile-detail" id="photographerAvailability"></p>
+                </div>
+
+                <div class="profile-actions">
+                    <button
+                        class="button lime"
+                        id="followButton"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Follow +
+                    </button>
+
+                    <button
+                        class="button outline"
+                        id="shareButton"
+                        type="button"
+                    >
+                        Share profile ↗
+                    </button>
+
+                    <label for="creatorSelect">
+                        Explore another creator
+                    </label>
+
+                    <select id="creatorSelect"></select>
+                </div>
+            </section>
+
+            <!-- SHARE LINK -->
+            <section
+                id="sharePanel"
+                class="share-panel"
+                aria-label="Share this profile"
+                hidden
+            >
+                <label for="shareUrl">Profile link</label>
+
+                <div class="share-controls">
+                    <input id="shareUrl" type="text" readonly>
+
+                    <button
+                        id="copyLink"
+                        class="button dark small"
+                        type="button"
+                    >
+                        Copy link
+                    </button>
+                </div>
+
+                <p id="shareNote"></p>
+            </section>
+
+            <!-- PROFILE SECTIONS -->
+            <div
+                class="profile-tabs"
+                role="group"
+                aria-label="Choose a profile section"
+            >
+                <button
+                    type="button"
+                    data-section="photos"
+                    aria-pressed="true"
+                    aria-controls="photos"
+                >
+                    Top photos
+                </button>
+
+                <button
+                    type="button"
+                    data-section="manuals"
+                    aria-pressed="false"
+                    aria-controls="manuals"
+                >
+                    Editing manuals
+                </button>
+
+                <button
+                    type="button"
+                    data-section="challenges"
+                    aria-pressed="false"
+                    aria-controls="challenges"
+                >
+                    Challenges
+                </button>
+
+                <button
+                    type="button"
+                    data-section="resources"
+                    aria-pressed="false"
+                    aria-controls="resources"
+                >
+                    Resources
+                </button>
+            </div>
+
+            <!-- TOP PHOTOS -->
+            <section
+                id="photos"
+                class="profile-section"
+                aria-labelledby="photosHeading"
+            >
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MOMENTS THAT STAY WITH YOU</p>
+                        <h2 id="photosHeading">Top photos.</h2>
+                    </div>
+
+                    <p>Stock examples for this fictional portfolio.</p>
+                </div>
+
+                <div id="photoGrid" class="photo-grid"></div>
+
+                <p id="photoEmpty" class="empty-message" hidden>
+                    No matching photos. Try another search.
+                </p>
+            </section>
+
+            <!-- MANUALS -->
+            <section
+                id="manuals"
+                class="profile-section"
+                aria-labelledby="manualsHeading"
+                hidden
+            >
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">
+                            THE THINKING BEHIND THE FRAME
+                        </p>
+
+                        <h2 id="manualsHeading">Featured manual.</h2>
+                    </div>
+                </div>
+
+                <article class="manual-card" id="manualCard">
+                    <span class="eyebrow">SAMPLE COMMUNITY GUIDE</span>
+
+                    <h3 id="manualTitle"></h3>
+                    <p id="manualIntroduction"></p>
+
+                    <button
+                        id="readManual"
+                        type="button"
+                        class="button dark"
+                    >
+                        Read the guide ↗
+                    </button>
+                </article>
+
+                <p id="manualEmpty" class="empty-message" hidden>
+                    No matching guide. Try another search.
+                </p>
+            </section>
+
+            <!-- CHALLENGES -->
+            <section
+                id="challenges"
+                class="profile-section"
+                aria-labelledby="challengesHeading"
+                hidden
+            >
+                <p class="eyebrow">CREATE WITH THE COMMUNITY</p>
+                <h2 id="challengesHeading">Challenge journey.</h2>
+
+                <article class="achievement-card">
+                    <span class="achievement-symbol" aria-hidden="true">
+                        ✧
+                    </span>
+
+                    <div>
+                        <h3>No earned badges yet</h3>
+
+                        <p>
+                            This demonstration profile has no verified
+                            entries or awards. Explore a campaign to see
+                            how participation works.
+                        </p>
+
+                        <a class="button dark" href="challenge.html">
+                            Explore challenges ↗
+                        </a>
+                    </div>
+                </article>
+            </section>
+
+            <!-- RESOURCES -->
+            <section
+                id="resources"
+                class="profile-section"
+                aria-labelledby="resourcesHeading"
+                hidden
+            >
+                <p class="eyebrow">KEEP LEARNING</p>
+                <h2 id="resourcesHeading">
+                    Resources for your next shoot.
+                </h2>
+
+                <article class="manual-card">
+                    <span class="eyebrow">FROM SNAPX</span>
+
+                    <h3>Golden Hour Portraits</h3>
+
+                    <p>
+                        Explore the Snapx portrait guide for phones
+                        and cameras. This resource is published by
+                        Snapx, rather than this fictional photographer.
+                    </p>
+
+                    <a
+                        class="button dark"
+                        href="product.html?id=golden-hour-kit"
+                    >
+                        View the resource ↗
+                    </a>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a class="logo footer-logo" href="index.html">
+                    snap<span>X</span>
+                </a>
+
+                <p>
+                    Different lenses.<br>
+                    Shared passion.
+                </p>
+
+                <small>A community of visual storytellers.</small>
+            </div>
+
+            <nav class="footer-column" aria-label="Discover">
+                <h3>Discover</h3>
+                <a href="index.html#discover">Find Inspiration</a>
+                <a href="trending-in-snapx.html">Trending Photos</a>
+                <a href="explore.html">Explore Categories</a>
+                <a href="explore.html#street">Street Photography</a>
+                <a href="explore.html#portraits">Portrait Photography</a>
+                <a href="shop.html">Shop Resources</a>
+            </nav>
+
+            <nav class="footer-column" aria-label="Community">
+                <h3>Community</h3>
+
+                <a href="community.html#photographers">
+                    Meet Photographers
+                </a>
+
+                <a href="community.html#featured-members">
+                    Featured Members
+                </a>
+
+                <a href="community.html#spotlight">
+                    Member Spotlight
+                </a>
+
+                <a href="community.html#collections">
+                    Curated Collections
+                </a>
+            </nav>
+
+            <nav class="footer-column" aria-label="Campaigns">
+                <h3>Campaigns</h3>
+
+                <a href="challenge.html">Explore Challenges</a>
+
+                <a href="challenge.html#campaign=life-in-motion">
+                    Monthly Showcase
+                </a>
+
+                <a href="challenge.html#campaign=mountain-mood">
+                    Edit Lab
+                </a>
+
+                <a href="challenge.html#campaign=my-neighbourhood">
+                    Photo Story
+                </a>
+
+                <a href="challenge.html#campaign=one-colour">
+                    Creative Sprint
+                </a>
+            </nav>
+
+            <nav class="footer-column" aria-label="Getting started">
+                <h3>Getting Started</h3>
+
+                <a href="challenge.html#how-it-works">
+                    How Campaigns Work
+                </a>
+
+                <a href="challenge.html#campaign=life-in-motion">
+                    Submission Guidelines
+                </a>
+
+                <a href="challenge.html#faq">Voting &amp; Participation</a>
+                <a href="challenge.html#faq">Image Ownership</a>
+                <a href="challenge.html#faq">Help &amp; FAQ</a>
+            </nav>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 snapX. All rights reserved.</p>
+            <span>Photography. Creativity. Community.</span>
+            <a href="#top">Back to top ↑</a>
+        </div>
+    </footer>
+
+    <!-- LEFT NAVIGATION -->
+    <dialog
+        id="navigationDrawer"
+        class="navigation-drawer"
+        aria-label="Snapx navigation"
+    >
+        <div class="dialog-top">
+            <a class="logo" href="index.html">
+                snap<span>X</span>
+            </a>
+
+            <button
+                class="icon-button"
+                type="button"
+                data-close="navigationDrawer"
+                aria-label="Close navigation"
+            >
+                ✕
+            </button>
+        </div>
+
+        <nav class="drawer-links" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#discover">Discover photography</a>
+            <a href="explore.html">Explore categories</a>
+            <a href="trending-in-snapx.html">Trending on snapX</a>
+            <a href="community.html" aria-current="location">
+                Community
+            </a>
+            <a href="challenge.html">Challenges</a>
+            <a href="shop.html">Shop resources</a>
+            <a href="library.html">My Library</a>
+        </nav>
+
+        <p class="drawer-note">
+            Different lenses.<br>
+            Shared passion.
+        </p>
+    </dialog>
+
+    <!-- LOCAL PROFILE -->
+    <dialog
+        id="accountDialog"
+        class="content-dialog account-dialog"
+        aria-labelledby="accountHeading"
+    >
+        <div class="dialog-top">
+            <h2 id="accountHeading">Your demo profile</h2>
+
+            <button
+                class="icon-button"
+                type="button"
+                data-close="accountDialog"
+                aria-label="Close profile"
+            >
+                ✕
+            </button>
+        </div>
+
+        <p>
+            Enter a display name. Its first initial will appear
+            in the header. This is a local demonstration,
+            not an online account.
+        </p>
+
+        <form id="accountForm" class="account-form">
+            <label for="displayName">Display name</label>
+
+            <input
+                id="displayName"
+                name="displayName"
+                maxlength="60"
+                autocomplete="nickname"
+                required
+            >
+
+            <button class="button lime" type="submit">
+                Save name
+            </button>
+        </form>
+    </dialog>
+
+    <!-- PHOTO VIEWER -->
+    <dialog
+        id="photoDialog"
+        class="content-dialog photo-dialog"
+        aria-labelledby="photoDialogTitle"
+    >
+        <div class="dialog-top">
+            <h2 id="photoDialogTitle"></h2>
+
+            <button
+                class="icon-button"
+                type="button"
+                data-close="photoDialog"
+                aria-label="Close photo"
+            >
+                ✕
+            </button>
+        </div>
+
+        <img id="largePhoto" alt="">
+        <p id="photoDescription"></p>
+
+        <div class="viewer-actions">
+            <button
+                id="previousPhoto"
+                class="button outline"
+                type="button"
+            >
+                ← Previous
+            </button>
+
+            <button
+                id="nextPhoto"
+                class="button outline"
+                type="button"
+            >
+                Next →
+            </button>
+        </div>
+    </dialog>
+
+    <!-- MANUAL VIEWER -->
+    <dialog
+        id="manualDialog"
+        class="content-dialog"
+        aria-labelledby="manualDialogTitle"
+    >
+        <div class="dialog-top">
+            <h2 id="manualDialogTitle"></h2>
+
+            <button
+                class="icon-button"
+                type="button"
+                data-close="manualDialog"
+                aria-label="Close guide"
+            >
+                ✕
+            </button>
+        </div>
+
+        <div id="manualBody"></div>
+
+        <button
+            id="downloadManual"
+            class="button lime"
+            type="button"
+        >
+            Download guide (.txt) ↓
+        </button>
+    </dialog>
+
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+</body>
+</html>

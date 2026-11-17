@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Challenges | snapX</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="challenge.css">
+    <script src="challenge.js" defer></script>
+    <link rel="stylesheet" href="shared-header.css">
+</head>
+
+<body id="top">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <a class="logo" href="index.html">
+            snap<span>X</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html#discover">Discover</a>
+            <a href="community.html">Community</a>
+            <a href="challenge.html" aria-current="page">Challenges</a>
+            <a href="library.html">My Library</a>
+        </nav>
+
+        <button
+            class="button small outline-light"
+            id="profileButton"
+            type="button"
+        >
+            Demo profile
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <div class="demo-banner">
+            FRONTEND PREVIEW
+
+            <span>
+                Profiles, votes, and results are demonstrations.
+                Uploaded photographs stay in this visit only.
+            </span>
+        </div>
+
+
+        <!-- FEATURED CAMPAIGN -->
+
+       <!-- ================= CHALLENGE HERO ================= -->
+
+<section class="hero hero-focused" aria-labelledby="heroTitle">
+
+    <div class="hero-copy">
+
+        <p class="eyebrow">
+            SNAPX MONTHLY SHOWCASE
+        </p>
+
+        <h1 id="heroTitle">
+            Life in <em>Motion.</em>
+        </h1>
+
+        <p class="hero-summary">
+            One moment. Your perspective. Make it count.
+        </p>
+
+        <div class="hero-actions">
+
+            <button
+                class="button lime challenge-cta"
+                id="heroEnter"
+                type="button"
+            >
+                <span>Enter challenge</span>
+
+                <span class="cta-arrow" aria-hidden="true">
+                    ↗
+                </span>
+            </button>
+
+            <button
+                class="button outline-light brief-cta"
+                id="heroBrief"
+                type="button"
+            >
+                <span>Read the brief</span>
+
+                <span class="cta-arrow" aria-hidden="true">
+                    →
+                </span>
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <div class="container">
+
+            <!-- CAMPAIGN TYPES -->
+
+            <section class="section" aria-labelledby="typesTitle">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">FOUR WAYS TO CREATE</p>
+
+                        <h2 id="typesTitle">
+                            Find your next challenge.
+                        </h2>
+                    </div>
+
+                    <p>
+                        Showcase your work, refine an edit,
+                        tell a story, or try something new.
+                    </p>
+
+                </div>
+
+                <div class="type-grid" id="typeGrid"></div>
+
+            </section>
+
+
+            <!-- CAMPAIGNS -->
+
+            <section
+                class="section campaigns-section"
+                id="campaigns"
+                aria-labelledby="campaignsTitle"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            MAKE SOMETHING WORTH SHARING
+                        </p>
+
+                        <h2 id="campaignsTitle">
+                            Explore campaigns
+                        </h2>
+                    </div>
+
+                    <button
+                        class="text-button"
+                        id="myEntries"
+                        type="button"
+                    >
+                        My local entries ↗
+                    </button>
+
+                </div>
+
+                <div class="campaign-tools">
+
+                    <div
+                        class="status-tabs"
+                        id="statusTabs"
+                        role="group"
+                        aria-label="Campaign status"
+                    ></div>
+
+                    <label>
+
+                        <span class="sr-only">
+                            Filter campaign type
+                        </span>
+
+                        <select id="typeFilter">
+                            <option value="all">
+                                All campaign types
+                            </option>
+                        </select>
+
+                    </label>
+
+                </div>
+
+                <p
+                    class="result-status"
+                    id="campaignStatus"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+                <div
+                    class="campaign-grid"
+                    id="campaignGrid"
+                ></div>
+
+                <div class="empty" id="campaignEmpty" hidden>
+
+                    <h3>No campaigns in this view</h3>
+
+                    <p>
+                        Try another status or campaign type.
+                    </p>
+
+                    <button
+                        class="button dark"
+                        id="resetFilters"
+                        type="button"
+                    >
+                        Reset filters
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- MONTHLY TIMELINE -->
+
+            <section
+                class="monthly section"
+                id="how-it-works"
+                aria-labelledby="monthlyTitle"
+            >
+
+                <div>
+
+                    <p class="eyebrow">
+                        THE MONTHLY SHOWCASE
+                    </p>
+
+                    <h2 id="monthlyTitle">
+                        A month of<br>
+                        creative momentum.
+                    </h2>
+
+                    <p>
+                        Submit, explore, vote, and celebrate.
+                        Public voting chooses a separate Community Choice
+                        award; the judged top five follow the published
+                        criteria.
+                    </p>
+
+                    <button
+                        class="button dark"
+                        id="monthlyRules"
+                        type="button"
+                    >
+                        See rules & judging ↗
+                    </button>
+
+                </div>
+
+                <ol class="timeline">
+
+                    <li>
+                        <span>01</span>
+
+                        <div>
+                            <h3>Weeks 1–2 · Create & submit</h3>
+
+                            <p>
+                                Submit up to three photographs, each with
+                                its own capture or editing breakdown.
+                                Entries are visible; voting is closed.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span>02</span>
+
+                        <div>
+                            <h3>Week 3 · Community voting</h3>
+
+                            <p>
+                                Choose one entry for Community Choice.
+                                You can change your choice until voting closes.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span>03</span>
+
+                        <div>
+                            <h3>Week 4 · Review & celebrate</h3>
+
+                            <p>
+                                Votes lock, results are reviewed, and the
+                                judged winners and Community Choice are
+                                announced.
+                            </p>
+                        </div>
+                    </li>
+
+                </ol>
+
+            </section>
+
+
+            <!-- WINNERS -->
+
+            <section class="section" aria-labelledby="winnersTitle">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            THE WINNERS WALL
+                        </p>
+
+                        <h2 id="winnersTitle">
+                            Perspectives worth celebrating.
+                        </h2>
+                    </div>
+
+                    <p>
+                        Illustrative results from the October demo campaign.
+                    </p>
+
+                </div>
+
+                <div class="winner-grid" id="winnerGrid"></div>
+
+                <div class="choice-banner">
+
+                    <div>
+                        <span class="eyebrow">
+                            COMMUNITY CHOICE · SAMPLE RESULT
+                        </span>
+
+                        <h3>
+                            A separate award, chosen by the community.
+                        </h3>
+                    </div>
+
+                    <button
+                        class="button dark"
+                        id="pastResults"
+                        type="button"
+                    >
+                        Explore October results ↗
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- REWARDS -->
+
+            <section
+                class="section rewards"
+                aria-labelledby="rewardsTitle"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            RECOGNITION THAT LASTS
+                        </p>
+
+                        <h2 id="rewardsTitle">
+                            More than a winning frame.
+                        </h2>
+                    </div>
+
+                </div>
+
+                <div class="reward-grid">
+
+                    <article>
+                        <span>01 · CHAMPION</span>
+
+                        <h3>Gold recognition</h3>
+
+                        <p>
+                            Planned rewards: a permanent winner badge,
+                            one month of featured placement,
+                            and an editorial spotlight.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span>02–03 · RUNNERS-UP</span>
+
+                        <h3>Silver & bronze</h3>
+
+                        <p>
+                            Planned rewards: profile badges and placement
+                            in Top Creators of the Month.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span>04–05 · HONOURABLE MENTIONS</span>
+
+                        <h3>A place in the archive</h3>
+
+                        <p>
+                            Planned rewards: an honourable mention badge
+                            and a highlight in the campaign archive.
+                        </p>
+                    </article>
+
+                </div>
+
+                <p class="fine-print">
+                    Preview rewards only. No cash prize, sponsor commitment,
+                    or live profile award is offered in this demonstration.
+                </p>
+
+            </section>
+
+
+            <!-- FAQ -->
+
+            <section
+                class="section faq"
+                id="faq"
+                aria-labelledby="faqTitle"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">BEFORE YOU ENTER</p>
+
+                        <h2 id="faqTitle">
+                            A few useful answers.
+                        </h2>
+                    </div>
+
+                </div>
+
+                <details>
+                    <summary>Who can participate?</summary>
+
+                    <p>
+                        This frontend preview is open to explore.
+                        Add a local display name to try submitting or voting.
+                        Real eligibility, account verification, and campaign
+                        terms will be published before a live contest.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>What if my photograph is unedited?</summary>
+
+                    <p>
+                        Unedited work is welcome. Explain your capture
+                        settings, lighting, composition, and why you left
+                        the photograph unedited.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        How does Community Choice voting work?
+                    </summary>
+
+                    <p>
+                        In the demo, one choice per campaign is stored in
+                        this browser and can be changed before voting closes.
+                        It is not verified voting. The planned live system
+                        needs server-enforced rules and a review of
+                        suspicious activity.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Do I keep ownership of my photographs?
+                    </summary>
+
+                    <p>
+                        Yes. Submit your own photographs or work you have
+                        explicit permission to use. Edit Lab uses a specified
+                        licensed source; edits must follow that source’s
+                        licence. Live publication terms will be provided
+                        before launch.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Where do my uploaded photographs go?
+                    </summary>
+
+                    <p>
+                        Nowhere outside this browser tab. They are local
+                        previews and disappear when this page is reloaded.
+                        Local display names and demo vote choices can
+                        remain on this device.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Can brands sponsor future campaigns?
+                    </summary>
+
+                    <p>
+                        Future campaigns could include clearly disclosed
+                        partnerships with camera shops, print studios,
+                        or other relevant brands. Sponsors, prizes,
+                        judging independence, and terms must be announced
+                        before entries open.
+                    </p>
+                </details>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <footer class="snapx-footer">
+
+    <div class="snapx-footer-main">
+
+        <!-- BRAND -->
+
+        <div class="snapx-footer-brand">
+
+            <a href="index.html" class="snapx-footer-logo">
+                snap<span>X</span>
+            </a>
+
+            <p>
+                Different lenses.<br>
+                Shared passion.
+            </p>
+
+            <span class="snapx-footer-tagline">
+                A community of visual storytellers.
+            </span>
+
+        </div>
+
+
+        <!-- DISCOVER -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Discover photography"
+        >
+
+            <h3>Discover</h3>
+
+            <a href="index.html#discover">
+                Find Inspiration
+            </a>
+
+            <a href="index.html#trending">
+                Trending Photos
+            </a>
+
+            <a href="index.html#latest">
+                Latest Uploads
+            </a>
+
+            <a href="explore.html#all">
+                Explore All Categories
+            </a>
+
+            <a href="explore.html#street">
+                Street Photography
+            </a>
+
+            <a href="explore.html#portraits">
+                Portrait Photography
+            </a>
+
+            <a href="explore.html#nature">
+                Nature Photography
+            </a>
+
+        </nav>
+
+
+        <!-- COMMUNITY -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Snapx community"
+        >
+
+            <h3>Community</h3>
+
+            <a href="community.html#photographers">
+                Meet Photographers
+            </a>
+
+            <a href="community.html#featured-members">
+                Featured Members
+            </a>
+
+            <a href="community.html#spotlight">
+                Member Spotlight
+            </a>
+
+            <a href="community.html#collections">
+                Curated Collections
+            </a>
+
+        </nav>
+
+
+        <!-- CAMPAIGNS -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Photography campaigns"
+        >
+
+            <h3>Campaigns</h3>
+
+            <a href="challenges.html">
+                Explore Challenges
+            </a>
+
+            <a href="challenges.html#campaign=life-in-motion">
+                Monthly Showcase
+            </a>
+
+            <a href="challenges.html#campaign=mountain-mood">
+                Edit Lab
+            </a>
+
+            <a href="challenges.html#campaign=my-neighbourhood">
+                Photo Story
+            </a>
+
+            <a href="challenges.html#campaign=one-colour">
+                Creative Sprint
+            </a>
+
+            <a href="challenges.html#campaign=october-light">
+                Sample Winners
+            </a>
+
+        </nav>
+
+
+        <!-- HELP -->
+
+        <nav
+            class="snapx-footer-column"
+            aria-label="Campaign help"
+        >
+
+            <h3>Getting Started</h3>
+
+            <a href="challenges.html#how-it-works">
+                How Campaigns Work
+            </a>
+
+            <a href="challenges.html#campaign=life-in-motion">
+                Submission Guidelines
+            </a>
+
+            <a href="challenges.html#faq">
+                Voting & Participation
+            </a>
+
+            <a href="challenges.html#faq">
+                Image Ownership
+            </a>
+
+            <a href="challenges.html#faq">
+                Help & FAQ
+            </a>
+
+        </nav>
+
+    </div>
+
+
+    <!-- BOTTOM BAR -->
+
+    <div class="snapx-footer-bottom">
+
+        <p>
+            © 2026 snapX. All rights reserved.
+        </p>
+
+        <span>
+            Photography. Creativity. Community.
+        </span>
+
+        <a href="#top">
+            Back to top ↑
+        </a>
+
+    </div>
+
+</footer>
+
+
+    <!-- SHARED DIALOG -->
+
+    <dialog
+        id="challengeDialog"
+        aria-labelledby="dialogTitle"
+    >
+
+        <div class="dialog-header">
+
+            <p id="dialogLabel" class="eyebrow"></p>
+
+            <button
+                id="closeDialog"
+                class="icon-button"
+                type="button"
+                aria-label="Close dialog"
+                autofocus
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <h2 id="dialogTitle"></h2>
+
+        <div id="dialogBody"></div>
+
+    </dialog>
+
+    <p
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></p>
+
+
+    <script src="shared-header.js" defer></script>
+</body>
+
+</html>

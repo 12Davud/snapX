@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>Golden Hour Portraits | snapX</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="product.css">
+
+    <script src="product.js" defer></script>
+</head>
+
+<body id="top">
+
+    <!-- HEADER -->
+    <header class="shop-header">
+        <div class="header-left">
+            <button
+                id="menuButton"
+                class="icon-button"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="shopDrawer"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <a class="shop-logo" href="index.html">
+                snap<span>X</span>
+            </a>
+        </div>
+
+        <div class="header-right">
+            <button
+                id="searchButton"
+                class="icon-button"
+                type="button"
+                aria-label="Open search"
+                aria-expanded="false"
+                aria-controls="headerSearchPanel"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                </svg>
+            </button>
+
+            <button
+                id="profileButton"
+                class="profile-avatar"
+                type="button"
+                aria-label="Open demo profile"
+            >
+                ?
+            </button>
+        </div>
+
+        <div
+            class="header-search-panel"
+            id="headerSearchPanel"
+            hidden
+        >
+            <form id="headerSearchForm" role="search">
+                <label class="sr-only" for="headerSearch">
+                    Search this product page
+                </label>
+
+                <input
+                    id="headerSearch"
+                    type="search"
+                    placeholder="Search this product page..."
+                >
+
+                <button class="button dark small" type="submit">
+                    Search
+                </button>
+
+                <button
+                    class="icon-button"
+                    id="closeHeaderSearch"
+                    type="button"
+                    aria-label="Close search"
+                >
+                    ✕
+                </button>
+            </form>
+
+            <p
+                id="headerSearchStatus"
+                role="status"
+                aria-live="polite"
+            ></p>
+        </div>
+    </header>
+
+    <main class="product-main">
+
+        <!-- BREADCRUMB -->
+        <nav class="product-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+
+            <a href="shop.html">Shop</a>
+            <span aria-hidden="true">/</span>
+
+            <span aria-current="page">
+                Golden Hour Portraits
+            </span>
+        </nav>
+
+        <!-- UNKNOWN PRODUCT -->
+        <section
+            id="productMissing"
+            class="product-missing"
+            hidden
+        >
+            <h1>Product not found</h1>
+
+            <p>
+                This product is not currently available
+                in the Snapx shop.
+            </p>
+
+            <a class="button dark" href="shop.html">
+                Back to the shop ↗
+            </a>
+        </section>
+
+        <div id="productContent">
+
+            <!-- PRODUCT OVERVIEW -->
+            <section
+                class="product-overview"
+                aria-labelledby="productTitle"
+            >
+                <div class="product-visual">
+                    <div class="product-cover">
+                        <img
+                            src="https://images.pexels.com/photos/32314710/pexels-photo-32314710.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                            alt="Golden-hour portrait with warm side lighting"
+                        >
+
+                        <span class="product-cover-label">
+                            SNAPX PHOTO KIT · FIRST EDITION
+                        </span>
+                    </div>
+
+                    <p class="product-cover-note">
+                        Example photograph by
+                        <a
+                            href="https://www.pexels.com/photo/portrait-of-woman-in-golden-hour-light-32314710/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Becca Correia / Pexels
+                        </a>.
+                        Used as an educational illustration.
+                    </p>
+                </div>
+
+                <div class="product-summary">
+                    <p class="eyebrow">
+                        SHOOT. LEARN. CREATE.
+                    </p>
+
+                    <h1 id="productTitle">
+                        Golden Hour<br>
+                        <em>Portraits.</em>
+                    </h1>
+
+                    <p class="product-intro">
+                        Find the light. Guide your subject.
+                        Understand the edit. A practical portrait
+                        guide for phone and camera photographers.
+                    </p>
+
+                    <div class="product-tags">
+                        <span>Phone &amp; camera</span>
+                        <span>Shooting + editing</span>
+                        <span>Practical exercises</span>
+                    </div>
+
+                    <div class="product-release">
+                        <strong>First draft available</strong>
+
+                        <span>
+                            Download this edition free while we
+                            develop the complete Snapx resource.
+                        </span>
+                    </div>
+
+                    <!-- DOWNLOAD AND SAVE BUTTONS -->
+                    <div class="product-actions">
+
+                        <!--
+                            Keep this ID for compatibility with product.js.
+                            Stop the old TXT-download click handler while
+                            allowing the PDF link to work normally.
+                        -->
+                        <a
+                            class="button lime"
+                            id="downloadSample"
+                            href="downloads/shooting-checklist.pdf"
+                            download="snapx-golden-hour-checklist.pdf"
+                            onclick="event.stopImmediatePropagation()"
+                        >
+                            Download free checklist (PDF) ↓
+                        </a>
+
+                        <a
+                            class="button outline"
+                            href="downloads/snapx-golden-hour-kit.zip"
+                            download="snapx-golden-hour-kit.zip"
+                        >
+                            Download complete kit (ZIP) ↓
+                        </a>
+
+                        <button
+                            class="button outline"
+                            id="saveProduct"
+                            type="button"
+                            aria-pressed="false"
+                        >
+                            Save kit +
+                        </button>
+                    </div>
+
+                    <p class="product-small-note">
+                        Free demonstration edition.
+                        No account or payment required.
+                    </p>
+
+                    <a class="product-text-link" href="#included">
+                        See what is inside ↓
+                    </a>
+                </div>
+            </section>
+
+            <!-- KIT CONTENTS -->
+            <section
+                class="product-section"
+                id="included"
+                aria-labelledby="includedTitle"
+            >
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">
+                            INSIDE THE KIT
+                        </p>
+
+                        <h2 id="includedTitle">
+                            The frame—and the thinking behind it.
+                        </h2>
+                    </div>
+
+                    <p>
+                        An illustrated guide, printable checklists,
+                        a practice worksheet, and an editing
+                        breakdown template.
+                    </p>
+                </div>
+
+                <div class="product-module-grid">
+                    <article>
+                        <span>01</span>
+
+                        <h3>Understand the light</h3>
+
+                        <p>
+                            Learn how to find your location,
+                            choose backgrounds, and work with
+                            front light, side light, and backlight.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span>02</span>
+
+                        <h3>Make the portrait</h3>
+
+                        <p>
+                            Follow separate phone and camera
+                            workflows covering focus, exposure,
+                            composition, and subject direction.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span>03</span>
+
+                        <h3>Learn the edit</h3>
+
+                        <p>
+                            Follow an app-neutral editing workflow
+                            and record your adjustments using the
+                            included breakdown template.
+                        </p>
+                    </article>
+
+                    <article>
+                        <span>04</span>
+
+                        <h3>Put it into practice</h3>
+
+                        <p>
+                            Complete a three-portrait assignment,
+                            review your results, and identify
+                            what to improve in your next session.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- PHONE AND CAMERA WORKFLOWS -->
+            <section
+                class="product-section product-workflows"
+                aria-labelledby="workflowTitle"
+            >
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">
+                            START WITH THE TOOLS YOU HAVE
+                        </p>
+
+                        <h2 id="workflowTitle">
+                            Two devices. The same creative goal.
+                        </h2>
+                    </div>
+                </div>
+
+                <div
+                    class="workflow-switch"
+                    role="group"
+                    aria-label="Choose a device workflow"
+                >
+                    <button
+                        id="phoneWorkflow"
+                        type="button"
+                        aria-pressed="true"
+                        aria-controls="phonePanel"
+                    >
+                        I use a phone
+                    </button>
+
+                    <button
+                        id="cameraWorkflow"
+                        type="button"
+                        aria-pressed="false"
+                        aria-controls="cameraPanel"
+                    >
+                        I use a camera
+                    </button>
+                </div>
+
+                <div class="workflow-panel" id="phonePanel">
+                    <h3>Phone portrait workflow</h3>
+
+                    <ul>
+                        <li>
+                            Look for a flattering light position
+                            and a simple background.
+                        </li>
+
+                        <li>
+                            Tap to focus and adjust exposure while
+                            checking skin tones and highlights.
+                        </li>
+
+                        <li>
+                            Compare standard and portrait modes;
+                            inspect subject edges and artificial blur.
+                        </li>
+
+                        <li>
+                            Review expression and sharpness, then
+                            make restrained editing adjustments.
+                        </li>
+                    </ul>
+                </div>
+
+                <div
+                    class="workflow-panel"
+                    id="cameraPanel"
+                    hidden
+                >
+                    <h3>Camera portrait workflow</h3>
+
+                    <ul>
+                        <li>
+                            Choose your lens, working distance,
+                            and light position deliberately.
+                        </li>
+
+                        <li>
+                            Select focus, depth of field, and shutter
+                            speed for your subject and conditions.
+                        </li>
+
+                        <li>
+                            Review eye focus, exposure, and background
+                            distractions as the light changes.
+                        </li>
+
+                        <li>
+                            Compare the original and edited photograph
+                            and explain each major adjustment.
+                        </li>
+                    </ul>
+                </div>
+
+                <p class="product-small-note">
+                    Find the detailed instructions and practice
+                    assignment in the downloadable guide.
+                </p>
+            </section>
+
+            <!-- FREE CHECKLIST -->
+            <section
+                class="product-free-sample"
+                id="sample"
+                aria-labelledby="sampleTitle"
+            >
+                <div>
+                    <p class="eyebrow">
+                        TRY A FREE STARTING POINT
+                    </p>
+
+                    <h2 id="sampleTitle">
+                        A better shoot starts<br>
+                        before the first frame.
+                    </h2>
+
+                    <p>
+                        The Golden Hour Shooting Checklist covers
+                        preparation, light, focus, and reviewing
+                        your results. Download it for your next
+                        portrait session.
+                    </p>
+
+                    <a
+                        class="button lime"
+                        id="downloadSampleBottom"
+                        href="downloads/shooting-checklist.pdf"
+                        download="snapx-golden-hour-checklist.pdf"
+                        onclick="event.stopImmediatePropagation()"
+                    >
+                        Download free checklist (PDF) ↓
+                    </a>
+                </div>
+
+                <ol>
+                    <li>
+                        Check the light, location, and route home.
+                    </li>
+
+                    <li>
+                        Prepare your device and agree with your subject.
+                    </li>
+
+                    <li>
+                        Check focus, exposure, and the frame edges.
+                    </li>
+
+                    <li>
+                        Review as the light changes and back up your work.
+                    </li>
+                </ol>
+            </section>
+
+            <!-- FAQ -->
+            <section
+                class="product-section product-faq"
+                aria-labelledby="productFaqTitle"
+            >
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">
+                            ABOUT THIS EDITION
+                        </p>
+
+                        <h2 id="productFaqTitle">
+                            Good to know.
+                        </h2>
+                    </div>
+                </div>
+
+                <details>
+                    <summary>
+                        Can I download the complete kit now?
+                    </summary>
+
+                    <p>
+                        Yes. Use the complete-kit button above to
+                        download the first-draft ZIP free for this
+                        frontend demonstration. A paid release has
+                        not launched.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        What is included in the ZIP?
+                    </summary>
+
+                    <p>
+                        The illustrated Golden Hour Portraits guide,
+                        a shooting checklist, a practice worksheet,
+                        an editing breakdown template, a quick-start
+                        note, and a photo source record.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Which editing app do I need?
+                    </summary>
+
+                    <p>
+                        The first edition uses an app-neutral workflow.
+                        You can follow it in an editor with exposure,
+                        white balance, colour, and cropping controls.
+                        No editing-app subscription is included.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Are presets included?</summary>
+
+                    <p>
+                        No. This edition focuses on shooting guidance,
+                        editing decisions, and practice. It does not
+                        include preset files, RAW files, or video lessons.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Do I need an account for the downloads?
+                    </summary>
+
+                    <p>
+                        No account, email address, or payment is required.
+                        The checklist downloads as a PDF and the complete
+                        kit as a ZIP. Saved items are stored in your browser
+                        when storage is available.
+                    </p>
+                </details>
+            </section>
+
+            <!-- PAGE ACTIONS -->
+            <div class="product-page-bottom">
+                <a class="button outline" href="shop.html">
+                    ← Back to the shop
+                </a>
+
+                <button
+                    class="button dark"
+                    id="shareProduct"
+                    type="button"
+                >
+                    Share this preview ↗
+                </button>
+            </div>
+
+            <div
+                class="product-share-panel"
+                id="productSharePanel"
+                hidden
+            >
+                <label for="productShareUrl">
+                    Product preview link
+                </label>
+
+                <input
+                    id="productShareUrl"
+                    type="text"
+                    readonly
+                >
+
+                <button
+                    class="button outline small"
+                    id="copyProductLink"
+                    type="button"
+                >
+                    Copy link
+                </button>
+
+                <p
+                    class="product-small-note"
+                    id="productShareNote"
+                ></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="snapx-footer">
+        <div class="snapx-footer-main">
+            <div class="snapx-footer-brand">
+                <a href="index.html" class="snapx-footer-logo">
+                    snap<span>X</span>
+                </a>
+
+                <p>
+                    Different lenses.<br>
+                    Shared passion.
+                </p>
+
+                <span class="snapx-footer-tagline">
+                    A community of visual storytellers.
+                </span>
+            </div>
+
+            <nav
+                class="snapx-footer-column"
+                aria-label="Discover photography"
+            >
+                <h3>Discover</h3>
+
+                <a href="shop.html">Shop resources</a>
+                <a href="index.html#discover">Find Inspiration</a>
+                <a href="index.html#trending">Trending Photos</a>
+                <a href="index.html#latest">Latest Uploads</a>
+                <a href="explore.html#all">Explore All Categories</a>
+                <a href="explore.html#street">Street Photography</a>
+                <a href="explore.html#portraits">Portrait Photography</a>
+                <a href="explore.html#nature">Nature Photography</a>
+            </nav>
+
+            <nav
+                class="snapx-footer-column"
+                aria-label="Snapx community"
+            >
+                <h3>Community</h3>
+
+                <a href="community.html#photographers">
+                    Meet Photographers
+                </a>
+
+                <a href="community.html#featured-members">
+                    Featured Members
+                </a>
+
+                <a href="community.html#spotlight">
+                    Member Spotlight
+                </a>
+
+                <a href="community.html#collections">
+                    Curated Collections
+                </a>
+            </nav>
+
+            <nav
+                class="snapx-footer-column"
+                aria-label="Photography campaigns"
+            >
+                <h3>Campaigns</h3>
+
+                <a href="challenge.html">Explore Challenges</a>
+
+                <a href="challenge.html#campaign=life-in-motion">
+                    Monthly Showcase
+                </a>
+
+                <a href="challenge.html#campaign=mountain-mood">
+                    Edit Lab
+                </a>
+
+                <a href="challenge.html#campaign=my-neighbourhood">
+                    Photo Story
+                </a>
+
+                <a href="challenge.html#campaign=one-colour">
+                    Creative Sprint
+                </a>
+
+                <a href="challenge.html#campaign=october-light">
+                    Sample Winners
+                </a>
+            </nav>
+
+            <nav
+                class="snapx-footer-column"
+                aria-label="Campaign help"
+            >
+                <h3>Getting Started</h3>
+
+                <a href="challenge.html#how-it-works">
+                    How Campaigns Work
+                </a>
+
+                <a href="challenge.html#campaign=life-in-motion">
+                    Submission Guidelines
+                </a>
+
+                <a href="challenge.html#faq">
+                    Voting &amp; Participation
+                </a>
+
+                <a href="challenge.html#faq">
+                    Image Ownership
+                </a>
+
+                <a href="challenge.html#faq">
+                    Help &amp; FAQ
+                </a>
+            </nav>
+        </div>
+
+        <div class="snapx-footer-bottom">
+            <p>© 2026 snapX. All rights reserved.</p>
+
+            <span>
+                Photography. Creativity. Community.
+            </span>
+
+            <a href="#top">Back to top ↑</a>
+        </div>
+    </footer>
+
+    <!-- LEFT DRAWER -->
+    <dialog
+        class="shop-drawer"
+        id="shopDrawer"
+        aria-label="Snapx navigation"
+    >
+        <div class="drawer-top">
+            <a class="shop-logo" href="index.html">
+                snap<span>X</span>
+            </a>
+
+            <button
+                class="icon-button"
+                id="closeDrawer"
+                type="button"
+                aria-label="Close navigation"
+            >
+                ✕
+            </button>
+        </div>
+
+        <nav class="drawer-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#discover">Discover photography</a>
+            <a href="explore.html">Explore categories</a>
+            <a href="trending-in-snapx.html">Trending on snapX</a>
+            <a href="community.html">Community</a>
+            <a href="challenge.html">Challenges</a>
+
+            <a href="shop.html" aria-current="location">
+                Shop resources
+            </a>
+        </nav>
+
+        <p class="drawer-label">EXPLORE SNAPX</p>
+
+        <nav class="drawer-nav" aria-label="Community shortcuts">
+            <a href="community.html#photographers">
+                Find photographers
+            </a>
+
+            <a href="community.html#featured-members">
+                Featured members
+            </a>
+
+            <a href="community.html#collections">
+                Curated collections
+            </a>
+
+            <a href="challenge.html#faq">
+                Challenge FAQ
+            </a>
+        </nav>
+
+        <p class="drawer-note">
+            Different lenses.<br>
+            Shared passion.
+        </p>
+    </dialog>
+
+    <!-- PROFILE -->
+    <dialog
+        class="profile-dialog"
+        id="profileDialog"
+        aria-labelledby="profileTitle"
+    >
+        <div class="dialog-top">
+            <h2 id="profileTitle">Your demo profile</h2>
+
+            <button
+                class="icon-button"
+                id="closeProfile"
+                type="button"
+                aria-label="Close profile"
+            >
+                ✕
+            </button>
+        </div>
+
+        <p class="dialog-copy">
+            Choose a display name for the round header icon.
+            This is a local preview, not an online account.
+        </p>
+
+        <form id="profileForm" class="profile-form">
+            <label>
+                Display name
+
+                <input
+                    name="displayName"
+                    maxlength="60"
+                    autocomplete="nickname"
+                    required
+                >
+            </label>
+
+            <button class="button lime" type="submit">
+                Save name
+            </button>
+        </form>
+    </dialog>
+
+    <p
+        class="shop-toast"
+        id="shopToast"
+        role="status"
+        aria-live="polite"
+    ></p>
+
+</body>
+</html>
