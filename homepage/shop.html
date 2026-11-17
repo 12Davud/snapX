@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Shop | snapX</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="shop.css">
+    <script src="shop.js" defer></script>
+</head>
+
+<body id="top">
+
+    <!-- HEADER -->
+
+    <header class="shop-header">
+
+        <div class="header-left">
+
+            <button
+                id="menuButton"
+                class="icon-button"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="shopDrawer"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <a class="shop-logo" href="index.html">
+                snap<span>X</span>
+            </a>
+
+        </div>
+
+        <div class="header-right">
+
+            <button
+                id="searchButton"
+                class="icon-button"
+                type="button"
+                aria-label="Open search"
+                aria-expanded="false"
+                aria-controls="headerSearchPanel"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                </svg>
+            </button>
+
+            <button
+                id="profileButton"
+                class="profile-avatar"
+                type="button"
+                aria-label="Open demo profile"
+            >
+                ?
+            </button>
+
+        </div>
+
+        <div
+            class="header-search-panel"
+            id="headerSearchPanel"
+            hidden
+        >
+
+            <form id="headerSearchForm" role="search">
+
+                <label class="sr-only" for="headerSearch">
+                    Search shop resources
+                </label>
+
+                <input
+                    id="headerSearch"
+                    type="search"
+                    placeholder="Search resources or techniques..."
+                >
+
+                <button class="button dark small" type="submit">
+                    Search
+                </button>
+
+                <button
+                    class="icon-button"
+                    id="closeHeaderSearch"
+                    type="button"
+                    aria-label="Close search"
+                >
+                    ✕
+                </button>
+
+            </form>
+
+            <p
+                id="headerSearchStatus"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="shop-hero" aria-labelledby="shopTitle">
+
+            <p class="eyebrow">
+                THE SNAPX RESOURCE SHOP
+            </p>
+
+            <h1 id="shopTitle">
+                Create more.<br>
+                <em>Learn the how.</em>
+            </h1>
+
+            <p>
+                Start with three free tools.<br>
+                Explore our first paid portrait kit,
+                currently in development.
+            </p>
+
+            <div class="hero-actions">
+
+                <a class="button lime" href="#resources">
+                    Explore resources ↓
+                </a>
+
+                <button
+                    class="button outline-light"
+                    id="browseFree"
+                    type="button"
+                >
+                    Find free downloads ↗
+                </button>
+
+            </div>
+
+            <p class="hero-count" id="heroCount"></p>
+
+        </section>
+
+
+        <div class="shop-container">
+
+            <!-- SMALL LAUNCH CATALOGUE -->
+
+            <section
+                class="shop-section"
+                id="resources"
+                aria-labelledby="resourcesTitle"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            A LITTLE HELP FOR YOUR NEXT FRAME
+                        </p>
+
+                        <h2 id="resourcesTitle">
+                            Start with the essentials.
+                        </h2>
+                    </div>
+
+                    <p>
+                        Three free resources to try today.<br>
+                        One complete kit being developed.
+                    </p>
+
+                </div>
+
+                <div class="shop-tools">
+
+                    <div
+                        id="resourceTabs"
+                        class="resource-tabs"
+                        role="group"
+                        aria-label="Resource categories"
+                    ></div>
+
+                    <label class="shop-search">
+
+                        <span class="sr-only">
+                            Search resources
+                        </span>
+
+                        <input
+                            id="shopSearch"
+                            type="search"
+                            placeholder="Search resources or techniques..."
+                        >
+
+                    </label>
+
+                </div>
+
+                <div class="filter-row">
+
+                    <label>
+                        <span class="sr-only">Sort resources</span>
+
+                        <select id="sortResources">
+                            <option value="featured">Sort: Featured</option>
+                            <option value="az">Sort: A–Z</option>
+                        </select>
+                    </label>
+
+                    <label class="saved-toggle">
+                        <input id="savedOnly" type="checkbox">
+                        Saved resources
+                    </label>
+
+                </div>
+
+                <p
+                    id="resultCount"
+                    class="result-count"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+                <div
+                    class="resource-grid"
+                    id="resourceGrid"
+                ></div>
+
+                <div class="shop-empty" id="shopEmpty" hidden>
+
+                    <h3>No resources in this view</h3>
+
+                    <p>
+                        Try another search or reset your filters.
+                    </p>
+
+                    <button
+                        class="button dark"
+                        id="resetShop"
+                        type="button"
+                    >
+                        Reset filters
+                    </button>
+
+                </div>
+
+                <p class="catalogue-note">
+                    The three free tools download as text files (.txt).
+                    The paid portrait kit is a preview; complete files,
+                    compatibility, and price will be confirmed
+                    before sales open.
+                </p>
+
+            </section>
+
+
+            <!-- COMING NEXT -->
+
+            <section
+                class="coming-next-section"
+                aria-labelledby="comingTitle"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            A SMALL LOOK AHEAD
+                        </p>
+
+                        <h2 id="comingTitle">
+                            Coming next.
+                        </h2>
+                    </div>
+
+                    <p>
+                        Early product ideas.<br>
+                        No release dates or purchases yet.
+                    </p>
+
+                </div>
+
+                <div
+                    class="coming-next-grid"
+                    id="comingNextGrid"
+                ></div>
+
+            </section>
+
+
+            <!-- PRACTICE BANNER -->
+
+            <section class="learning-banner">
+
+                <div>
+
+                    <p class="eyebrow">
+                        PUT IT INTO PRACTICE
+                    </p>
+
+                    <h2>
+                        Take an idea.<br>
+                        Make it your own.
+                    </h2>
+
+                    <p>
+                        Try a guide, create a photograph,
+                        and bring your perspective to a Snapx challenge.
+                    </p>
+
+                </div>
+
+                <a class="button lime" href="challenge.html">
+                    Explore challenges ↗
+                </a>
+
+            </section>
+
+
+            <!-- FAQ -->
+
+            <section
+                class="shop-section shop-faq"
+                aria-labelledby="faqTitle"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            BEFORE YOU DOWNLOAD
+                        </p>
+
+                        <h2 id="faqTitle">
+                            Good to know.
+                        </h2>
+                    </div>
+
+                </div>
+
+                <details>
+                    <summary>
+                        Do the resources work with phones and cameras?
+                    </summary>
+
+                    <p>
+                        The three free tools are suitable for phones
+                        and cameras and do not require a particular
+                        editing app. The planned portrait kit will
+                        include separate phone and camera guidance;
+                        supported editing software will be confirmed
+                        before release.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Are the free downloads real files?
+                    </summary>
+
+                    <p>
+                        Yes. The three free resources download as
+                        plain text (.txt) files. The editing template
+                        includes fields to fill in; the checklists
+                        contain practical steps.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Can I buy the portrait kit now?
+                    </summary>
+
+                    <p>
+                        Not yet. Golden Hour Portraits is a planned
+                        paid kit, with illustrated guidance, worked
+                        editing examples, and practice assignments.
+                        Its final price and supported apps will be
+                        announced when the complete kit is ready.
+                        There is no checkout or payment collection
+                        in this preview.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Do I need an account?</summary>
+
+                    <p>
+                        No account or email address is required for
+                        the free downloads. Saved resource IDs and
+                        your optional display name are kept in this
+                        browser when storage is available.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Can I share the downloaded resources?
+                    </summary>
+
+                    <p>
+                        The free resources are supplied for personal
+                        learning use. Link friends to this Shop page
+                        so they can download their own copies.
+                        Paid-product terms will be provided if sales open.
+                    </p>
+                </details>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- HOMEPAGE-STYLE FOOTER -->
+
+    <footer class="snapx-footer">
+
+        <div class="snapx-footer-main">
+
+            <div class="snapx-footer-brand">
+
+                <a href="index.html" class="snapx-footer-logo">
+                    snap<span>X</span>
+                </a>
+
+                <p>
+                    Different lenses.<br>
+                    Shared passion.
+                </p>
+
+                <span class="snapx-footer-tagline">
+                    A community of visual storytellers.
+                </span>
+
+            </div>
+
+            <nav
+                class="snapx-footer-column"
+                aria-label="Discover photography"
+            >
+
+                <h3>Discover</h3>
+
+                <a href="shop.html">Shop resources</a>
+                <a href="index.html#discover">Find Inspiration</a>
+                <a href="index.html#trending">Trending Photos</a>
+                <a href="index.html#latest">Latest Uploads</a>
+                <a href="explore.html#all">Explore All Categories</a>
+                <a href="explore.html#street">Street Photography</a>
+                <a href="explore.html#portraits">Portrait Photography</a>
+                <a href="explore.html#nature">Nature Photography</a>
+
+            </nav>
+
+            <nav
+                class="snapx-footer-column"
+                aria-label="Snapx community"
+            >
+
+                <h3>Community</h3>
+
+                <a href="community.html#photographers">
+                    Meet Photographers
+                </a>
+
+                <a href="community.html#featured-members">
+                    Featured Members
+                </a>
+
+                <a href="community.html#spotlight">
+                    Member Spotlight
+                </a>
+
+                <a href="community.html#collections">
+                    Curated Collections
+                </a>
+
+            </nav>
+
+            <nav
+                class="snapx-footer-column"
+                aria-label="Photography campaigns"
+            >
+
+                <h3>Campaigns</h3>
+
+                <a href="challenge.html">Explore Challenges</a>
+
+                <a href="challenge.html#campaign=life-in-motion">
+                    Monthly Showcase
+                </a>
+
+                <a href="challenge.html#campaign=mountain-mood">
+                    Edit Lab
+                </a>
+
+                <a href="challenge.html#campaign=my-neighbourhood">
+                    Photo Story
+                </a>
+
+                <a href="challenge.html#campaign=one-colour">
+                    Creative Sprint
+                </a>
+
+                <a href="challenge.html#campaign=october-light">
+                    Sample Winners
+                </a>
+
+            </nav>
+
+            <nav
+                class="snapx-footer-column"
+                aria-label="Campaign help"
+            >
+
+                <h3>Getting Started</h3>
+
+                <a href="challenge.html#how-it-works">
+                    How Campaigns Work
+                </a>
+
+                <a href="challenge.html#campaign=life-in-motion">
+                    Submission Guidelines
+                </a>
+
+                <a href="challenge.html#faq">
+                    Voting & Participation
+                </a>
+
+                <a href="challenge.html#faq">
+                    Image Ownership
+                </a>
+
+                <a href="challenge.html#faq">
+                    Help & FAQ
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="snapx-footer-bottom">
+
+            <p>© 2026 snapX. All rights reserved.</p>
+
+            <span>
+                Photography. Creativity. Community.
+            </span>
+
+            <a href="#top">Back to top ↑</a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- LEFT DRAWER -->
+
+    <dialog
+        class="shop-drawer"
+        id="shopDrawer"
+        aria-label="Snapx navigation"
+    >
+
+        <div class="drawer-top">
+
+            <a class="shop-logo" href="index.html">
+                snap<span>X</span>
+            </a>
+
+            <button
+                class="icon-button"
+                id="closeDrawer"
+                type="button"
+                aria-label="Close navigation"
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <nav class="drawer-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#discover">Discover photography</a>
+            <a href="explore.html">Explore categories</a>
+            <a href="trending-in-snapx.html">Trending on snapX</a>
+            <a href="community.html">Community</a>
+            <a href="challenge.html">Challenges</a>
+            <a href="shop.html" aria-current="page">Shop resources</a>
+        </nav>
+
+        <p class="drawer-label">EXPLORE SNAPX</p>
+
+        <nav class="drawer-nav" aria-label="Community shortcuts">
+            <a href="community.html#photographers">Find photographers</a>
+            <a href="community.html#featured-members">Featured members</a>
+            <a href="community.html#collections">Curated collections</a>
+            <a href="challenge.html#faq">Challenge FAQ</a>
+        </nav>
+
+        <p class="drawer-note">
+            Different lenses.<br>
+            Shared passion.
+        </p>
+
+    </dialog>
+
+
+    <!-- LOCAL PROFILE -->
+
+    <dialog
+        class="profile-dialog"
+        id="profileDialog"
+        aria-labelledby="profileTitle"
+    >
+
+        <div class="dialog-top">
+
+            <h2 id="profileTitle">Your demo profile</h2>
+
+            <button
+                class="icon-button"
+                id="closeProfile"
+                type="button"
+                aria-label="Close profile"
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <p class="dialog-copy">
+            Choose a display name for the round header icon.
+            This is a local preview, not an online account.
+        </p>
+
+        <form id="profileForm" class="profile-form">
+
+            <label>
+                Display name
+
+                <input
+                    name="displayName"
+                    maxlength="60"
+                    autocomplete="nickname"
+                    required
+                >
+            </label>
+
+            <button class="button lime" type="submit">
+                Save name
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- RESOURCE PREVIEW -->
+
+    <dialog
+        class="shop-dialog"
+        id="shopDialog"
+        aria-labelledby="shopDialogTitle"
+    >
+
+        <div class="dialog-top">
+
+            <p class="eyebrow" id="shopDialogLabel"></p>
+
+            <button
+                class="icon-button"
+                id="closeShopDialog"
+                type="button"
+                aria-label="Close resource preview"
+                autofocus
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <h2 id="shopDialogTitle"></h2>
+
+        <div id="shopDialogBody"></div>
+
+    </dialog>
+
+    <p
+        class="shop-toast"
+        id="shopToast"
+        role="status"
+        aria-live="polite"
+    ></p>
+
+</body>
+</html>
