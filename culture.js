@@ -1,170 +1,12 @@
 (() => {
     "use strict";
 
-    /* ================= CULTURAL PHOTOGRAPHS ================= */
+    /* ================= SHARED PHOTO CATALOGUE ================= */
 
-    const photos = [
-        {
-            id: "lagos-street",
-            photo: "36703363",
-            category: "places",
-            title: "The street is a shared space",
-            photographer: "Ademola Adeola",
-            location: "Lagos, Nigeria",
-            slug: "street-scene-captured-in-lagos-nigeria",
-            alt: "People and vehicles in a Lagos street scene",
-
-            story:
-                "People and vehicles share the frame in this Lagos " +
-                "street photograph. The scene brings everyday movement " +
-                "into view: a city experienced at street level, rather " +
-                "than only through its skyline. It is a starting point " +
-                "for looking at how public space is shared. The source " +
-                "identifies Lagos; a particular neighbourhood or personal " +
-                "account is not supplied."
-        },
-        {
-            id: "lagos-coast",
-            photo: "30493371",
-            category: "places",
-            title: "Another rhythm by the water",
-            photographer: "Ben Iwara",
-            location: "Lagos, Nigeria",
-            slug: "beachfront-scene-in-lagos-with-surfers",
-            alt: "A Lagos beachfront scene with surfers and the sea",
-
-            story:
-                "Ben Iwara’s coastal photograph brings the water into " +
-                "a story about Lagos. Surfing and time beside the sea " +
-                "offer a different perspective from the city’s street " +
-                "scenes. Read alongside the street photograph, this " +
-                "image creates a small contrast between movement through " +
-                "the city and recreation along its shoreline. The source " +
-                "does not identify the beach by name."
-        },
-        {
-            id: "lagos-celebration",
-            photo: "35415673",
-            category: "traditions",
-            title: "A celebration in public view",
-            photographer: "Tolulope Ogunbiyi",
-            location: "Lagos, Nigeria",
-            slug: "traditional-festival-celebration-in-lagos",
-            alt: "A Lagos festival crowd with people in traditional attire",
-
-            story:
-                "A crowd and traditional attire give this Lagos festival " +
-                "photograph its sense of occasion. Clothing and gathering " +
-                "are visible parts of the celebration, but they do not " +
-                "tell us every participant’s story. The linked source " +
-                "identifies a cultural festival in Lagos without naming " +
-                "the event. Snapx leaves that detail open instead of " +
-                "assigning a festival or community identity."
-        },
-        {
-            id: "dutse-drums",
-            photo: "36866593",
-            category: "traditions",
-            title: "Rhythm at the gathering",
-            photographer: "Rabi'u Ibrahim",
-            location: "Dutse, Jigawa, Nigeria",
-            slug: "festive-african-drum-celebration-in-dutse-nigeria",
-            alt:
-                "Drummers in traditional attire at an outdoor " +
-                "celebration in Dutse",
-
-            story:
-                "Rabi'u Ibrahim’s photograph places drummers within an " +
-                "outdoor celebration in Dutse. A still image cannot carry " +
-                "the sound, yet the instruments and gathering invite " +
-                "attention to performance as part of the occasion. " +
-                "The source confirms the location and festive scene. " +
-                "It does not establish a specific ceremony, so this " +
-                "caption does not name one."
-        },
-        {
-            id: "katsina-embroidery",
-            photo: "40785946",
-            category: "craft",
-            title: "A closer look at the making",
-            photographer: "Finalchoice",
-            location: "Katsina, Nigeria",
-            slug: "traditional-embroiderer-crafting-fabric-in-katsina",
-            alt: "An embroiderer working on fabric in Katsina",
-            series: true,
-
-            story:
-                "An embroiderer working on fabric in Katsina shifts " +
-                "attention from the finished garment to the work of " +
-                "making it. This image belongs in a story about skill " +
-                "as well as style: the maker’s activity is the subject. " +
-                "Paired editorially with the Kano dyeing photograph, " +
-                "it offers two separate views of textile work. The " +
-                "photographs are not presented as one workshop or " +
-                "production sequence."
-        },
-        {
-            id: "kano-dyeing",
-            photo: "40768949",
-            category: "craft",
-            title: "Colour begins with work",
-            photographer: "rabiu kabir",
-            location: "Kano, Nigeria",
-            slug: "traditional-dyeing-process-in-kano-nigeria",
-            alt: "A man working at a textile dyeing pit in Kano",
-            series: true,
-
-            story:
-                "This photograph documents a man working at a dyeing " +
-                "pit in Kano. It directs attention to a stage of textile " +
-                "making that is less visible when cloth is worn or " +
-                "displayed. The linked source identifies the city and " +
-                "activity, but not a particular workshop. Alongside the " +
-                "Katsina embroidery image, it forms a curated story " +
-                "about making, across two places and two photographers."
-        },
-        {
-            id: "jos-cooking",
-            photo: "36707710",
-            category: "food",
-            title: "Before the meal is served",
-            photographer: "Jagaba Denis",
-            location: "Jos, Plateau, Nigeria",
-            slug: "traditional-african-cooking-scene-in-jos-nigeria",
-            alt: "Women preparing jollof rice over an open fire in Jos",
-            series: true,
-
-            story:
-                "Jagaba Denis’s photograph shows women preparing jollof " +
-                "rice over an open fire in Jos. Here the food story " +
-                "begins with preparation and the people doing the work, " +
-                "rather than the plated meal. It invites a closer look " +
-                "at gathering around cooking. The source supports the " +
-                "dish, activity, and location; this caption does not " +
-                "invent the cooks’ names or the occasion."
-        },
-        {
-            id: "abuja-table",
-            photo: "37538487",
-            category: "food",
-            title: "A meal in the city",
-            photographer: "Harrun Muhammad",
-            location: "Abuja, FCT, Nigeria",
-            slug: "jollof-rice-and-chicken-meal-in-abuja-cafe-setting",
-            alt: "Jollof rice and chicken with drinks at an Abuja cafe",
-
-            story:
-                "Jollof rice, chicken, and drinks are pictured in an " +
-                "Abuja café setting. The photograph brings a contemporary " +
-                "dining space into this cultural selection. Placed beside " +
-                "the Jos cooking image, it shows how a food story can " +
-                "move between preparation and presentation without " +
-                "claiming that the two scenes share a kitchen or occasion. " +
-                "The location comes from the linked photo source."
-        }
-    ];
-
-    /* ================= HELPERS ================= */
+    // All 20 photographs come from discover-culture.js.
+    const photos = Array.isArray(window.snapxCultureCatalog)
+        ? window.snapxCultureCatalog
+        : [];
 
     const $ = id => document.getElementById(id);
 
@@ -178,12 +20,15 @@
     };
 
     const saveKey = "snapx-culture-saved-v1";
+    const accountKey = "snapx-shared-profile";
 
     let activeCategory = "all";
     let toastTimer;
     let dialogLocks = 0;
     let previousOverflow = "";
     let displayName = "";
+
+    /* ================= STORAGE ================= */
 
     function read(key, fallback) {
         try {
@@ -207,6 +52,8 @@
             return false;
         }
     }
+
+    /* ================= ELEMENT HELPERS ================= */
 
     function node(tag, className, text) {
         const element = document.createElement(tag);
@@ -254,6 +101,8 @@
             $("toast").textContent = "";
         }, 4500);
     }
+
+    /* ================= PHOTO URLS ================= */
 
     function source(photo) {
         return (
@@ -303,7 +152,7 @@
         return image;
     }
 
-    /* ================= SAVED CULTURE PHOTOS ================= */
+    /* ================= SAVED PHOTOGRAPHS ================= */
 
     function savedRows() {
         const saved = read(saveKey, []);
@@ -476,7 +325,7 @@
         });
     });
 
-    /* ================= PHOTO METADATA ================= */
+    /* ================= PHOTOGRAPHER AND LOCATION ================= */
 
     function metadata(photo) {
         const paragraph = node(
@@ -529,7 +378,10 @@
             node(
                 "p",
                 "eyebrow",
-                categories[photo.category].toUpperCase()
+                (
+                    categories[photo.category] ||
+                    "Culture"
+                ).toUpperCase()
             ),
 
             node("h3", "", photo.title),
@@ -563,7 +415,7 @@
         return card;
     }
 
-    /* ================= FILTERS AND RENDERING ================= */
+    /* ================= FILTERING ================= */
 
     function render() {
         const query = $("cultureSearch").value
@@ -640,7 +492,7 @@
         }
     );
 
-    /* ================= INDIVIDUAL STORY ================= */
+    /* ================= INDIVIDUAL PHOTO STORY ================= */
 
     function openStory(photo) {
         $("cultureDialogTitle").textContent =
@@ -703,6 +555,25 @@
     $("readFeature").addEventListener(
         "click",
         () => {
+            const featuredPhotos = [
+                "kano-dyeing",
+                "katsina-embroidery"
+            ]
+                .map(id => {
+                    return photos.find(photo => {
+                        return photo.id === id;
+                    });
+                })
+                .filter(Boolean);
+
+            if (!featuredPhotos.length) {
+                notify(
+                    "This photo story is temporarily unavailable."
+                );
+
+                return;
+            }
+
             $("cultureDialogTitle").textContent =
                 "Made by hand: Kano + Katsina";
 
@@ -717,14 +588,7 @@
                 )
             );
 
-            [
-                "kano-dyeing",
-                "katsina-embroidery"
-            ].forEach(id => {
-                const photo = photos.find(photo => {
-                    return photo.id === id;
-                });
-
+            featuredPhotos.forEach(photo => {
                 const frame = node(
                     "section",
                     "feature-story-frame"
@@ -732,9 +596,17 @@
 
                 frame.append(
                     photoImage(photo, 1200),
+
                     node("h3", "", photo.title),
+
                     metadata(photo),
-                    node("p", "culture-story", photo.story),
+
+                    node(
+                        "p",
+                        "culture-story",
+                        photo.story
+                    ),
+
                     saveButton(photo)
                 );
 
@@ -749,7 +621,7 @@
         }
     );
 
-    /* ================= SHARE STORY ================= */
+    /* ================= SHARE LINKS ================= */
 
     function shareStory(photo) {
         const url = new URL(location.href);
@@ -831,14 +703,25 @@
             return photo.id === id;
         });
 
+        if (!photo) return;
+
         const card = node(
             "article",
             "source-creator"
         );
 
         card.append(
-            node("h3", "", photo.photographer),
-            node("p", "", photo.location),
+            node(
+                "h3",
+                "",
+                photo.photographer
+            ),
+
+            node(
+                "p",
+                "",
+                photo.location
+            ),
 
             sourceLink(
                 "Explore credited work ↗",
@@ -876,6 +759,7 @@
         "click",
         () => {
             activeCategory = "all";
+
             search("");
         }
     );
@@ -888,6 +772,11 @@
             String(open)
         );
 
+        $("searchButton").setAttribute(
+            "aria-label",
+            open ? "Close search" : "Open search"
+        );
+
         if (open) {
             $("profileSearch").focus();
         }
@@ -896,7 +785,9 @@
     $("searchButton").addEventListener(
         "click",
         () => {
-            setSearch($("searchPanel").hidden);
+            setSearch(
+                $("searchPanel").hidden
+            );
         }
     );
 
@@ -904,6 +795,7 @@
         "click",
         () => {
             setSearch(false);
+
             $("searchButton").focus();
         }
     );
@@ -913,7 +805,9 @@
         event => {
             event.preventDefault();
 
-            search($("profileSearch").value);
+            search(
+                $("profileSearch").value
+            );
 
             setSearch(false);
 
@@ -925,6 +819,7 @@
                 behavior: reducedMotion
                     ? "instant"
                     : "smooth",
+
                 block: "start"
             });
 
@@ -939,6 +834,7 @@
     ).addEventListener("keydown", event => {
         if (event.key === "Escape") {
             setSearch(false);
+
             $("searchButton").focus();
         }
     });
@@ -970,11 +866,11 @@
         }
     );
 
-    /* ================= LOCAL PROFILE INITIAL ================= */
+    /* ================= LOCAL PROFILE ================= */
 
     function updateAvatar() {
         const account = read(
-            "snapx-shared-profile",
+            accountKey,
             {}
         );
 
@@ -1009,7 +905,8 @@
         () => {
             setSearch(false);
 
-            $("displayName").value = displayName;
+            $("displayName").value =
+                displayName;
 
             openDialog(
                 $("accountDialog")
@@ -1027,27 +924,29 @@
             if (!name) return;
 
             const saved = write(
-                "snapx-shared-profile",
+                accountKey,
                 { name }
             );
 
-            if (saved) {
-                updateAvatar();
-
-                $("accountDialog").close();
-
-                notify(
-                    "Display name saved in this browser."
-                );
-            } else {
+            if (!saved) {
                 notify(
                     "Could not save your display name."
                 );
+
+                return;
             }
+
+            updateAvatar();
+
+            $("accountDialog").close();
+
+            notify(
+                "Display name saved in this browser."
+            );
         }
     );
 
-    /* ================= SHARED STORY LINKS ================= */
+    /* ================= OPEN LINKS FROM DISCOVER ================= */
 
     function openDeepLink() {
         const id = new URLSearchParams(
@@ -1074,6 +973,8 @@
         openDeepLink
     );
 
+    /* ================= SYNC WITH OTHER PAGES ================= */
+
     window.addEventListener(
         "storage",
         () => {
@@ -1094,5 +995,19 @@
 
     updateAvatar();
     render();
+
+    if (!photos.length) {
+        $("readFeature").disabled = true;
+
+        $("cultureStatus").textContent =
+            "Stories are temporarily unavailable. " +
+            "Please refresh the page.";
+
+        console.error(
+            "Culture catalogue missing. Load discover-culture.js " +
+            "before culture.js."
+        );
+    }
+
     openDeepLink();
 })();

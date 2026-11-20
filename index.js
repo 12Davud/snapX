@@ -282,6 +282,7 @@ let filteredPhotos = [];
 let currentPhotoId = null;
 
 const uploadUrls = [];
+let cleanupUploadDraft = null;
 
 function persist() {
     try {
@@ -333,6 +334,7 @@ function personFor(photo) {
 /* ================= SHARED DIALOG ================= */
 
 function openDialog(title) {
+    cleanupUploadDraft?.();
     lastFocus = document.activeElement;
 
     $("siteDialogTitle").textContent = title;
@@ -360,6 +362,7 @@ $("closeSiteDialog").addEventListener("click", () => {
 });
 
 $("siteDialog").addEventListener("close", () => {
+    cleanupUploadDraft?.();
     document.body.style.overflow = "";
 
     if (lastFocus?.isConnected) {
@@ -582,11 +585,14 @@ function render() {
         const creator = personFor(photo);
 
         const searchableText = [
-            photo.title,
-            photo.category,
-            creator.name,
-            creator.location
-        ].join(" ").toLowerCase();
+    photo.title,
+    photo.category,
+    creator.name,
+    creator.location,
+    photo.location || "",
+    photo.caption || "",
+    photo.equipment || ""
+].join(" ").toLowerCase();
 
         return (
             (category === "all" || photo.category === category) &&
@@ -659,8 +665,22 @@ function render() {
             ? "Follow photographers to see their work here, or adjust your filters."
             : "Try another search or reset your filters.";
 
-    $("accountButton").textContent =
-        state.profile ? state.profile.name : "Join snapX";
+   const accountName = state.profile?.name?.trim() || "";
+
+$("accountButton").textContent = accountName
+    ? Array.from(accountName)[0].toLocaleUpperCase()
+    : "?";
+
+$("accountButton").setAttribute(
+    "aria-label",
+    accountName
+        ? `Open profile for ${accountName}`
+        : "Open demo profile"
+);
+
+$("accountButton").title = accountName
+    ? accountName
+    : "Your demo profile";
 }
 
 
@@ -857,6 +877,7 @@ function openPhoto(id, expandWork = false) {
     );
 
     copy(`${label(photo.category)} · ${photo.title}`);
+    showUploadedPhotoDetails(photo);
 
     /* LIKE AND SAVE */
 
@@ -1185,6 +1206,67 @@ $("accountButton").addEventListener("click", () => {
         "This is a local demo profile, not an online account."
     );
 
+    /* LIBRARY AND SHOP SHORTCUTS */
+
+const shortcuts = node(
+    "nav",
+    "account-shortcuts"
+);
+
+shortcuts.setAttribute(
+    "aria-label",
+    "Your library and resources"
+);
+
+const libraryLink = node(
+    "a",
+    "account-shortcut"
+);
+
+libraryLink.href = "library.html";
+
+libraryLink.append(
+    node(
+        "strong",
+        "",
+        "My Library ↗"
+    ),
+
+    node(
+        "small",
+        "",
+        "Saved photos, collections, creators, and resources"
+    )
+);
+
+const shopLink = node(
+    "a",
+    "account-shortcut"
+);
+
+shopLink.href = "shop.html";
+
+shopLink.append(
+    node(
+        "strong",
+        "",
+        "Shop resources ↗"
+    ),
+
+    node(
+        "small",
+        "",
+        "Browse photography guides, templates, and kits"
+    )
+);
+
+shortcuts.append(
+    libraryLink,
+    shopLink
+);
+
+$("siteDialogBody").append(shortcuts);
+
     const form = node("form", "site-form");
 
     form.innerHTML = `
@@ -1243,143 +1325,620 @@ $("accountButton").addEventListener("click", () => {
 /* ================= LOCAL PHOTO UPLOAD ================= */
 
 $("uploadButton").addEventListener("click", () => {
-    openDialog("Upload a local photo preview");
+    openDialog("Share the frame. Tell the story.");
+
+    const dialog = $("siteDialog");
+    dialog.classList.add("upload-dialog");
 
     copy(
-        "Your photograph will appear in this gallery for the current " +
-        "visit. Nothing is uploaded to a server."
+        "Add a photograph and the thinking behind it. " +
+        "This preview stays in Discover for this visit only. " +
+        "Nothing is uploaded to a server."
     );
 
-    const form = node("form", "site-form");
+    const form = node("form", "site-form upload-form");
+    form.noValidate = true;
 
     form.innerHTML = `
-        <label>
-            Photo title
-            <input name="title" maxlength="100" required>
-        </label>
-
-        <label>
-            Category
-            <select name="category">
-                ${
-                    categories.map(category => `
-                        <option value="${category}">
-                            ${label(category)}
-                        </option>
-                    `).join("")
-                }
-            </select>
-        </label>
-
-        <label>
-            JPEG, PNG or WebP · maximum 5 MB
-            <input
-                name="photo"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                required
+        <div class="upload-layout">
+            <section
+                class="upload-media"
+                aria-label="Choose and preview a photograph"
             >
-        </label>
+                <div class="upload-drop-zone">
+                    <span class="upload-symbol" aria-hidden="true">↥</span>
 
-        <label class="check-label">
-            <input name="ownership" type="checkbox" required>
-            <span>
-                I created this photograph or have permission to share it.
-            </span>
-        </label>
+                    <h3>Your next frame starts here.</h3>
 
-        <p class="form-error" role="alert"></p>
+                    <p>
+                        Drop one photo here, or choose it from your device.
+                    </p>
 
-        <button class="form-submit" type="submit">
-            Add photo preview
-        </button>
+                    <p class="upload-file-hint">
+                        JPEG, PNG or WebP · maximum 5 MB
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        type="button"
+                        data-choose-photo
+                    >
+                        Choose a photo
+                    </button>
+
+                    <input
+                        class="sr-only"
+                        name="photo"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        aria-label="Choose a photograph"
+                    >
+
+                    <img
+                        class="upload-preview-image"
+                        alt="Selected photograph preview"
+                        hidden
+                    >
+                </div>
+
+                <p
+                    class="upload-file-status"
+                    role="status"
+                    aria-live="polite"
+                >
+                    No photo selected.
+                </p>
+
+                <button
+                    class="filter-button"
+                    type="button"
+                    data-remove-photo
+                    hidden
+                >
+                    Remove selected photo
+                </button>
+            </section>
+
+            <div class="upload-fields">
+                <label>
+                    Photo title
+                    <span class="upload-required">Required</span>
+
+                    <input
+                        name="title"
+                        maxlength="100"
+                        placeholder="Give your photograph a name"
+                        required
+                    >
+                </label>
+
+                <div class="upload-field-row">
+                    <label>
+                        Category
+                        <select name="category"></select>
+                    </label>
+
+                    <label>
+                        Location
+                        <span class="upload-optional">Optional</span>
+
+                        <input
+                            name="location"
+                            maxlength="100"
+                            placeholder="City or state"
+                        >
+                    </label>
+                </div>
+
+                <label>
+                    The story behind this frame
+                    <span class="upload-optional">Optional</span>
+
+                    <textarea
+                        name="caption"
+                        rows="3"
+                        maxlength="1200"
+                        placeholder="What caught your attention? What would you like people to notice?"
+                    ></textarea>
+                </label>
+
+                <fieldset class="upload-device-options">
+                    <legend>What did you shoot with?</legend>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="captureDevice"
+                            value="phone"
+                            checked
+                        >
+                        Phone
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="captureDevice"
+                            value="camera"
+                        >
+                        Camera
+                    </label>
+                </fieldset>
+
+                <label>
+                    Device or equipment
+                    <span class="upload-optional">Optional</span>
+
+                    <input
+                        name="equipment"
+                        maxlength="120"
+                        placeholder="e.g. iPhone 13 or Canon EOS with a 50mm lens"
+                    >
+                </label>
+
+                <details class="upload-behind-frame">
+                    <summary>
+                        Behind the frame
+                        <span>Optional learning notes</span>
+                    </summary>
+
+                    <div>
+                        <label>
+                            Light and composition
+
+                            <textarea
+                                name="lighting"
+                                rows="3"
+                                maxlength="800"
+                                placeholder="Where was the light? How did you arrange the frame?"
+                            ></textarea>
+                        </label>
+
+                        <label>
+                            Capture settings
+
+                            <input
+                                name="settings"
+                                maxlength="180"
+                                placeholder="Shutter speed, aperture, ISO, or phone mode"
+                            >
+                        </label>
+
+                        <label>
+                            Editing steps
+
+                            <textarea
+                                name="editing"
+                                rows="3"
+                                maxlength="1200"
+                                placeholder="Which app did you use, what did you change, and why? You can also say unedited."
+                            ></textarea>
+                        </label>
+                    </div>
+                </details>
+
+                <label class="check-label">
+                    <input
+                        name="ownership"
+                        type="checkbox"
+                        required
+                    >
+
+                    <span>
+                        I created this photograph or have permission to share it.
+                    </span>
+                </label>
+
+                <p
+                    class="form-error"
+                    id="uploadFormError"
+                    role="alert"
+                ></p>
+
+                <div class="upload-submit-actions">
+                    <button class="form-submit" type="submit" disabled>
+                        Add to Discover ↗
+                    </button>
+
+                    <button
+                        class="filter-button"
+                        type="button"
+                        data-cancel-upload
+                    >
+                        Cancel
+                    </button>
+                </div>
+
+                <p class="upload-session-note">
+                    Local preview only. Your photo and notes disappear
+                    when this page reloads.
+                </p>
+            </div>
+        </div>
     `;
 
-    form.addEventListener("submit", async event => {
-        event.preventDefault();
+    const categorySelect = form.elements.category;
 
-        const title = form.elements.title.value.trim();
-        const file = form.elements.photo.files[0];
+    categories.forEach(value => {
+        const option = node(
+            "option",
+            "",
+            value === "street" ? "Streets & Locals" : label(value)
+        );
 
-        const error = form.querySelector(".form-error");
-        const submit = form.querySelector('[type="submit"]');
+        option.value = value;
+        categorySelect.append(option);
+    });
 
+    const input = form.elements.photo;
+    const choose = form.querySelector("[data-choose-photo]");
+    const remove = form.querySelector("[data-remove-photo]");
+    const zone = form.querySelector(".upload-drop-zone");
+    const preview = form.querySelector(".upload-preview-image");
+    const status = form.querySelector(".upload-file-status");
+    const error = form.querySelector(".form-error");
+    const submit = form.querySelector('[type="submit"]');
+
+    const draftUrls = new Set();
+
+    let selected = null;
+    let sequence = 0;
+    let disposed = false;
+    let dragDepth = 0;
+
+    function releaseSelection() {
+        draftUrls.forEach(url => URL.revokeObjectURL(url));
+        draftUrls.clear();
+
+        selected = null;
+
+        preview.removeAttribute("src");
+        preview.hidden = true;
+
+        zone.classList.remove("has-photo");
+        remove.hidden = true;
+
+        choose.textContent = "Choose a photo";
+        status.textContent = "No photo selected.";
+        submit.disabled = true;
+    }
+
+    function cleanup() {
+        disposed = true;
+        sequence++;
+
+        releaseSelection();
+        dialog.classList.remove("upload-dialog");
+
+        if (cleanupUploadDraft === cleanup) {
+            cleanupUploadDraft = null;
+        }
+    }
+
+    cleanupUploadDraft = cleanup;
+
+    function showError(message, field) {
+        error.textContent = message;
+
+        if (field) {
+            field.setAttribute("aria-invalid", "true");
+            field.focus();
+        }
+    }
+
+    async function selectFiles(files) {
+        const token = ++sequence;
+
+        releaseSelection();
         error.textContent = "";
 
-        if (!title || !file) {
-            error.textContent = "Complete all fields.";
+        if (files.length !== 1) {
+            showError("Choose one photograph at a time.");
             return;
         }
 
-        const allowed = [
+        const file = files[0];
+        const allowedTypes = [
             "image/jpeg",
             "image/png",
             "image/webp"
         ];
 
         if (
-            !allowed.includes(file.type) ||
+            !allowedTypes.includes(file.type) ||
+            !file.size ||
             file.size > 5 * 1024 * 1024
         ) {
-            error.textContent =
-                "Choose a JPEG, PNG or WebP image under 5 MB.";
-
+            showError(
+                "Choose a JPEG, PNG or WebP image no larger than 5 MB."
+            );
             return;
         }
 
-        submit.disabled = true;
+        status.textContent = "Preparing your photo preview…";
 
         const url = URL.createObjectURL(file);
+        draftUrls.add(url);
 
         const probe = new Image();
-
         probe.src = url;
 
         try {
             await probe.decode();
         } catch {
+            draftUrls.delete(url);
             URL.revokeObjectURL(url);
 
-            submit.disabled = false;
+            if (!disposed && token === sequence) {
+                status.textContent = "No photo selected.";
 
-            error.textContent = "This image could not be read.";
+                showError(
+                    "This image could not be read. Please choose another photo."
+                );
+            }
 
             return;
         }
 
-        if (!form.isConnected || !$("siteDialog").open) {
+        if (
+            disposed ||
+            token !== sequence ||
+            !form.isConnected
+        ) {
+            draftUrls.delete(url);
             URL.revokeObjectURL(url);
             return;
         }
 
-        uploadUrls.push(url);
+        selected = {
+            file,
+            url,
+            width: probe.naturalWidth,
+            height: probe.naturalHeight
+        };
 
-        allPhotos.unshift({
-            id: `upload-${Date.now()}`,
+        preview.src = url;
+        preview.hidden = false;
+
+        zone.classList.add("has-photo");
+        choose.textContent = "Replace photo";
+        remove.hidden = false;
+
+        status.textContent =
+            `${file.name} · ` +
+            `${(file.size / 1024 / 1024).toFixed(2)} MB · ` +
+            `${selected.width} × ${selected.height} px`;
+
+        submit.disabled = false;
+    }
+
+    choose.addEventListener("click", () => input.click());
+
+    input.addEventListener("change", () => {
+        const files = [...input.files];
+
+        input.value = "";
+
+        if (files.length) {
+            selectFiles(files);
+        }
+    });
+
+    remove.addEventListener("click", () => {
+        sequence++;
+        releaseSelection();
+
+        error.textContent = "";
+        choose.focus();
+    });
+
+    form.querySelector("[data-cancel-upload]")
+        .addEventListener("click", () => dialog.close());
+
+    zone.addEventListener("dragenter", event => {
+        event.preventDefault();
+
+        dragDepth++;
+        zone.classList.add("is-dragging");
+    });
+
+    zone.addEventListener("dragover", event => {
+        event.preventDefault();
+
+        if (event.dataTransfer) {
+            event.dataTransfer.dropEffect = "copy";
+        }
+    });
+
+    zone.addEventListener("dragleave", () => {
+        dragDepth = Math.max(0, dragDepth - 1);
+
+        if (!dragDepth) {
+            zone.classList.remove("is-dragging");
+        }
+    });
+
+    zone.addEventListener("drop", event => {
+        event.preventDefault();
+
+        dragDepth = 0;
+        zone.classList.remove("is-dragging");
+
+        selectFiles([...(event.dataTransfer?.files || [])]);
+    });
+
+    form.addEventListener("input", event => {
+        event.target.removeAttribute("aria-invalid");
+    });
+
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        error.textContent = "";
+
+        const title = form.elements.title.value.trim();
+
+        if (!title) {
+            showError(
+                "Give your photograph a title.",
+                form.elements.title
+            );
+            return;
+        }
+
+        if (!selected) {
+            showError(
+                "Choose a photograph before adding it to Discover.",
+                choose
+            );
+            return;
+        }
+
+        if (!form.elements.ownership.checked) {
+            showError(
+                "Confirm that you created this photograph or have permission to share it.",
+                form.elements.ownership
+            );
+            return;
+        }
+
+        const value = name => form.elements[name].value.trim();
+        const now = Date.now();
+        const url = selected.url;
+
+        const photo = {
+            id: "upload-" + (
+                globalThis.crypto?.randomUUID?.() ||
+                now + "-" + Math.random().toString(36).slice(2)
+            ),
+
             image: url,
-            title,
-            category: form.elements.category.value,
+            title: title.slice(0, 100),
+            category: categorySelect.value,
             creator: "you",
             likes: 0,
-            featured: -Date.now(),
-            created: Date.now(),
-            orientation:
-                probe.naturalWidth >= probe.naturalHeight
-                    ? "landscape"
-                    : "portrait"
-        });
+            featured: -now,
+            created: now,
 
+            orientation:
+                selected.width >= selected.height
+                    ? "landscape"
+                    : "portrait",
+
+            localUpload: true,
+            location: value("location"),
+            caption: value("caption"),
+            device: form.elements.captureDevice.value,
+            equipment: value("equipment"),
+            lighting: value("lighting"),
+            settings: value("settings"),
+            editing: value("editing")
+        };
+
+        // Keep the accepted image available for this gallery visit.
+        draftUrls.delete(url);
+        uploadUrls.push(url);
+
+        allPhotos.unshift(photo);
         reset();
 
-        $("siteDialog").close();
+        dialog.addEventListener("close", () => {
+            $("discover").scrollIntoView({
+                behavior: "instant",
+                block: "start"
+            });
 
-        $("discover").scrollIntoView();
+            document.querySelector(
+                `[data-photo-id="${photo.id}"]`
+            )?.focus({ preventScroll: true });
+        }, { once: true });
 
-        notify("Photo preview added for this visit.");
+        dialog.close();
+
+        notify(
+            "Your photo and story were added to Discover for this visit."
+        );
     });
 
     $("siteDialogBody").append(form);
 });
+
+function showUploadedPhotoDetails(photo) {
+    if (!photo.localUpload) return;
+
+    const panel = node("section", "upload-story-details");
+
+    panel.setAttribute(
+        "aria-label",
+        "Your photograph and creative process"
+    );
+
+    const facts = node("dl", "upload-photo-facts");
+
+    function fact(title, value) {
+        if (!value) return;
+
+        const row = node("div");
+
+        row.append(
+            node("dt", "", title),
+            node("dd", "", value)
+        );
+
+        facts.append(row);
+    }
+
+    fact(
+        "Captured with",
+        photo.device === "phone" ? "Phone" : "Camera"
+    );
+
+    fact("Equipment", photo.equipment);
+    fact("Location", photo.location);
+
+    panel.append(facts);
+
+    if (photo.caption) {
+        panel.append(
+            node("h3", "", "The story behind this frame"),
+            node("p", "upload-note-text", photo.caption)
+        );
+    }
+
+    if (photo.lighting || photo.settings || photo.editing) {
+        const details = node("details", "upload-process");
+
+        details.append(
+            node("summary", "", "Behind the frame")
+        );
+
+        const notes = [
+            ["Light and composition", photo.lighting],
+            ["Capture settings", photo.settings],
+            ["Editing steps", photo.editing]
+        ];
+
+        for (const [title, value] of notes) {
+            if (!value) continue;
+
+            details.append(
+                node("h4", "", title),
+                node("p", "upload-note-text", value)
+            );
+        }
+
+        panel.append(details);
+    }
+
+    panel.append(
+        node(
+            "p",
+            "upload-session-note",
+            "Your local preview. This photograph and its notes disappear when the page reloads."
+        )
+    );
+
+    $("siteDialogBody").append(panel);
+}
 
 window.addEventListener("pagehide", event => {
     if (!event.persisted) {
@@ -1619,3 +2178,308 @@ document.querySelectorAll('.footer a[href="#"]').forEach(link => {
 /* ================= INITIALIZE ================= */
 
 render();
+
+/* ================= MOBILE DISCOVER SEARCH ================= */
+
+(() => {
+    const toolbar = document.querySelector(
+        ".discovery-toolbar"
+    );
+
+    const tabs = document.getElementById(
+        "categoryTabs"
+    );
+
+    const input = document.getElementById(
+        "discoverSearch"
+    );
+
+    const panel = input?.closest(
+        ".discover-search"
+    );
+
+    if (!toolbar || !tabs || !input || !panel) return;
+
+    // Prevent duplicate controls if this code is added twice.
+    if (document.getElementById("mobileDiscoverSearch")) {
+        return;
+    }
+
+    const mobile = window.matchMedia(
+        "(max-width: 650px)"
+    );
+
+    let openedAt = 0;
+    let startScroll = 0;
+    let touchStart = null;
+
+    panel.id = "discoverSearchPanel";
+
+    /* SEARCH ICON */
+
+    const toggle = document.createElement("button");
+
+    toggle.id = "mobileDiscoverSearch";
+    toggle.type = "button";
+    toggle.className = "discovery-mobile-search";
+
+    toggle.setAttribute(
+        "aria-label",
+        "Search photographs or creators"
+    );
+
+    toggle.setAttribute(
+        "aria-controls",
+        panel.id
+    );
+
+    toggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    toggle.innerHTML = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+            <path d="m16 16 4.5 4.5"></path>
+        </svg>
+    `;
+
+    tabs.before(toggle);
+
+    /* CULTURE CATEGORY LINK */
+
+    const culture = document.createElement("a");
+
+    culture.href = "culture.html";
+    culture.className = "discover-culture-link";
+    culture.textContent = "Culture";
+
+    const allCategory = tabs.querySelector(
+    'button[data-value="all"]'
+);
+
+if (allCategory) {
+    allCategory.after(culture);
+} else {
+    tabs.prepend(culture);
+}
+
+    /* ACTIVE SEARCH INDICATOR */
+
+    function updateIndicator() {
+        const filtering = Boolean(
+            input.value.trim()
+        );
+
+        toggle.classList.toggle(
+            "has-query",
+            filtering
+        );
+
+        toggle.setAttribute(
+            "aria-label",
+            filtering
+                ? "Edit photo search: " + input.value.trim()
+                : "Search photographs or creators"
+        );
+    }
+
+    /* EXPAND OR COLLAPSE SEARCH */
+
+    function setOpen(open, restoreFocus = false) {
+        open = Boolean(
+            open && mobile.matches
+        );
+
+        toolbar.classList.toggle(
+            "mobile-search-open",
+            open
+        );
+
+        toggle.setAttribute(
+            "aria-expanded",
+            String(open)
+        );
+
+        if (open) {
+            openedAt = performance.now();
+            startScroll = window.scrollY;
+
+            input.focus({
+                preventScroll: true
+            });
+
+        } else if (
+            mobile.matches &&
+            document.activeElement === input
+        ) {
+            input.blur();
+        }
+
+        if (restoreFocus && mobile.matches) {
+            toggle.focus({
+                preventScroll: true
+            });
+        }
+
+        updateIndicator();
+    }
+
+    toggle.addEventListener("click", () => {
+        const alreadyOpen = toolbar.classList.contains(
+            "mobile-search-open"
+        );
+
+        setOpen(!alreadyOpen);
+    });
+
+    input.addEventListener(
+        "input",
+        updateIndicator
+    );
+
+    /* ENTER OR ESCAPE CLOSES THE MOBILE SEARCH */
+
+    input.addEventListener("keydown", event => {
+        if (!mobile.matches) return;
+
+        if (
+            event.key === "Escape" ||
+            event.key === "Enter"
+        ) {
+            event.preventDefault();
+
+            setOpen(false, true);
+        }
+    });
+
+    /* TAPPING OUTSIDE COLLAPSES SEARCH */
+
+    document.addEventListener(
+        "pointerdown",
+        event => {
+            if (!mobile.matches) return;
+
+            if (
+                panel.contains(event.target) ||
+                toggle.contains(event.target)
+            ) {
+                return;
+            }
+
+            setOpen(false);
+        }
+    );
+
+    /* SWIPING THROUGH PHOTOS COLLAPSES SEARCH */
+
+    document.addEventListener(
+        "touchstart",
+        event => {
+            if (
+                !mobile.matches ||
+                !event.touches.length
+            ) {
+                return;
+            }
+
+            if (
+                panel.contains(event.target) ||
+                toggle.contains(event.target)
+            ) {
+                touchStart = null;
+                return;
+            }
+
+            touchStart = event.touches[0].clientY;
+        },
+        { passive: true }
+    );
+
+    document.addEventListener(
+        "touchmove",
+        event => {
+            if (
+                touchStart === null ||
+                !event.touches.length
+            ) {
+                return;
+            }
+
+            const distance = Math.abs(
+                event.touches[0].clientY - touchStart
+            );
+
+            if (distance > 12) {
+                setOpen(false);
+                touchStart = null;
+            }
+        },
+        { passive: true }
+    );
+
+    /* PAGE SCROLL ALSO COLLAPSES SEARCH */
+
+    window.addEventListener(
+        "scroll",
+        () => {
+            if (!mobile.matches) return;
+
+            if (
+                !toolbar.classList.contains(
+                    "mobile-search-open"
+                )
+            ) {
+                return;
+            }
+
+            // Ignore initial movement while the keyboard opens.
+            if (performance.now() - openedAt < 400) {
+                return;
+            }
+
+            const distance = Math.abs(
+                window.scrollY - startScroll
+            );
+
+            if (distance > 18) {
+                setOpen(false);
+            }
+        },
+        { passive: true }
+    );
+
+    /* KEEP HEADER SEARCH COMPATIBLE */
+
+    const headerSearch = document.getElementById(
+        "headerSearch"
+    );
+
+    headerSearch?.addEventListener(
+        "input",
+        updateIndicator
+    );
+
+    headerSearch?.addEventListener(
+        "keydown",
+        event => {
+            if (
+                event.key === "Enter" &&
+                mobile.matches
+            ) {
+                setOpen(true);
+            }
+        },
+        { capture: true }
+    );
+
+    /* RESET WHEN SWITCHING BETWEEN MOBILE AND DESKTOP */
+
+    mobile.addEventListener(
+        "change",
+        () => setOpen(false)
+    );
+
+    updateIndicator();
+})();

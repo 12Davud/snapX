@@ -22,6 +22,7 @@
 
     <link rel="stylesheet" href="index-style.css">
     <script src="index.js" defer></script>
+    <script src="discovery-culture.js" defer></script>
 </head>
 
 <body id="top">
@@ -34,12 +35,6 @@
 
         <nav class="nav-links" id="navLinks" aria-label="Main navigation">
 
-            
-            <div class="nav-item">
-    <a href="library.html" class="nav-trigger">
-        My Library
-    </a>
-</div>
 
             <div class="nav-item dropdown">
 
@@ -88,42 +83,132 @@
             </div>
 
             <div class="nav-item dropdown">
+    <button
+        type="button"
+        class="nav-trigger"
+        aria-expanded="false"
+        aria-controls="exploreLearnMenu"
+    >
+        Explore
+        <i
+            class="fa-solid fa-chevron-down"
+            aria-hidden="true"
+        ></i>
+    </button>
 
-                <button
-                    type="button"
-                    class="nav-trigger"
-                    aria-expanded="false"
+    <div
+        class="dropdown-menu explore-menu explore-learn-menu"
+        id="exploreLearnMenu"
+    >
+        <div class="dropdown-heading">
+            <span>EXPLORE &amp; LEARN</span>
+            <p>Find your inspiration. Build your craft.</p>
+        </div>
+
+        <div class="explore-learn-layout">
+
+            <!-- PHOTOGRAPHY CATEGORIES -->
+            <section
+                class="explore-learn-group"
+                aria-labelledby="exploreCategoryTitle"
+            >
+                <h2
+                    class="dropdown-section-title"
+                    id="exploreCategoryTitle"
                 >
-                    Explore
-                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                </button>
+                    Explore photography
+                </h2>
 
-                <div class="dropdown-menu explore-menu">
-
-                    <div class="dropdown-heading">
-                        <span>EXPLORE PHOTOGRAPHY</span>
-                        <p>Discover different perspectives.</p>
-                    </div>
-
-                    <div class="dropdown-grid">
-                        <a href="culture.html" class="nav-trigger">Culture</a>
-                        <a href="explore.html#street">Street</a>
-                        <a href="explore.html#portraits">Portraits</a>
-                        <a href="explore.html#architecture">Architecture</a>
-                        <a href="explore.html#fashion">Fashion</a>
-                        <a href="explore.html#nature">Nature</a>
-                        <a href="explore.html#documentary">Documentary</a>
-                        
-                    </div>
-
-                    <a href="explore.html#all" class="dropdown-footer">
-                        Explore all categories
-                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                <div class="dropdown-grid">
+                    <a href="culture.html">
+                        Culture
                     </a>
 
-                </div>
+                    <a href="explore.html#street">
+                        Streets &amp; Locals
+                    </a>
 
-            </div>
+                    <a href="explore.html#portraits">
+                        Portraits
+                    </a>
+
+                    <a href="explore.html#architecture">
+                        Architecture
+                    </a>
+
+                    <a href="explore.html#fashion">
+                        Fashion
+                    </a>
+
+                    <a href="explore.html#nature">
+                        Nature
+                    </a>
+
+                    <a href="explore.html#documentary">
+                        Documentary
+                    </a>
+                </div>
+            </section>
+
+            <!-- LEARNING RESOURCES -->
+            <section
+                class="explore-learn-group"
+                aria-labelledby="exploreLearnTitle"
+            >
+                <h2
+                    class="dropdown-section-title"
+                    id="exploreLearnTitle"
+                >
+                    Learn
+                </h2>
+
+                <div class="learn-menu-links">
+                    <a href="community.html#photographers">
+                        <strong>
+                            Photographer guides
+                        </strong>
+
+                        <small>
+                            Read the sample manuals on creator cards.
+                        </small>
+                    </a>
+
+                    <a href="shop.html#resource=editing-breakdown">
+                        <strong>
+                            Editing breakdowns
+                        </strong>
+
+                        <small>
+                            Open the free editing process template.
+                        </small>
+                    </a>
+
+                    <a href="challenge.html#campaign=one-colour">
+                        <strong>
+                            Practice challenges
+                        </strong>
+
+                        <small>
+                            Try the weekly creative sprint.
+                        </small>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- EXPLORE AND SHOP LINKS -->
+        <div class="explore-footer-links">
+            <a href="explore.html#all">
+                Explore all categories ↗
+            </a>
+
+            <a href="shop.html">
+                Shop resources ↗
+            </a>
+        </div>
+    </div>
+</div>
 
             <div class="nav-item dropdown">
 
@@ -171,10 +256,16 @@
 
             </div>
 
-            <a href="challenge.html" class="simple-link">
+           <a href="challenge.html" class="simple-link">
     Challenges
 </a>
 
+<a
+    href="library.html"
+    class="simple-link nav-library-mobile"
+>
+    My Library
+</a>
 
 
         </nav>
@@ -233,17 +324,16 @@
             <div class="hero-content">
 
                 <span class="eyebrow">
-                    A COMMUNITY OF VISUAL STORYTELLERS
+                    
                 </span>
 
                 <h1 id="heroTitle">
-                    See the world.<br>
-                    Capture your <span>perspective.</span>
+                    A COLLECTIVE OF CREATORS.<br>
+                   Frame the <span>unseen.</span>
                 </h1>
 
                 <p>
-                    Discover inspiring photography and connect
-                    with visual storytellers.
+                   A curated space to share striking photography and connect with the eyes behind the lens.
                 </p>
 
                 <div class="hero-buttons">
@@ -266,36 +356,7 @@
 
             <div class="focus-art" aria-hidden="true">
 
-                <div class="focus-frame">
-
-                    <span class="focus-corner corner-tl"></span>
-                    <span class="focus-corner corner-tr"></span>
-                    <span class="focus-corner corner-bl"></span>
-                    <span class="focus-corner corner-br"></span>
-
-                    <span class="focus-grid"></span>
-
-                    <div class="focus-target">
-                        <span class="focus-ring"></span>
-                        <span class="focus-cross"></span>
-                    </div>
-
-                    <span class="focus-shutter"></span>
-
-                    <span class="focus-status">
-                        <span></span> CREATIVE FOCUS
-                    </span>
-
-                    <div class="focus-captions">
-                        <span>Find your frame.</span>
-                        <span>Capture your perspective.</span>
-                        <span>Share your story.</span>
-                    </div>
-
-                </div>
-
-            </div>
-
+ 
         </section>
 
 
@@ -625,7 +686,7 @@
                         alt=""
                         loading="lazy"
                     >
-                    <span>Street</span>
+                    <span>Street & Locals</span>
                 </a>
 
                 <a href="explore.html#portraits" class="category-card">
@@ -887,7 +948,7 @@
             </a>
 
             <a href="explore.html#street">
-                Street Photography
+                Street & Locals Photography
             </a>
 
             <a href="explore.html#portraits">
@@ -896,6 +957,10 @@
 
             <a href="explore.html#nature">
                 Nature Photography
+            </a>
+
+            <a href="shop.html">
+             Shop Resources
             </a>
 
         </nav>
@@ -926,6 +991,10 @@
                 Curated Collections
             </a>
 
+            <a href="library.html">
+                 My Library
+            </a>
+
         </nav>
 
 
@@ -938,27 +1007,27 @@
 
             <h3>Campaigns</h3>
 
-            <a href="challenges.html">
+            <a href="challenge.html">
                 Explore Challenges
             </a>
 
-            <a href="challenges.html#campaign=life-in-motion">
+            <a href="challenge.html#campaign=life-in-motion">
                 Monthly Showcase
             </a>
 
-            <a href="challenges.html#campaign=mountain-mood">
+            <a href="challenge.html#campaign=mountain-mood">
                 Edit Lab
             </a>
 
-            <a href="challenges.html#campaign=my-neighbourhood">
+            <a href="challenge.html#campaign=my-neighbourhood">
                 Photo Story
             </a>
 
-            <a href="challenges.html#campaign=one-colour">
+            <a href="challenge.html#campaign=one-colour">
                 Creative Sprint
             </a>
 
-            <a href="challenges.html#campaign=october-light">
+            <a href="challenge.html#campaign=october-light">
                 Sample Winners
             </a>
 
@@ -974,23 +1043,23 @@
 
             <h3>Getting Started</h3>
 
-            <a href="challenges.html#how-it-works">
+            <a href="challenge.html#how-it-works">
                 How Campaigns Work
             </a>
 
-            <a href="challenges.html#campaign=life-in-motion">
+            <a href="challenge.html#campaign=life-in-motion">
                 Submission Guidelines
             </a>
 
-            <a href="challenges.html#faq">
+            <a href="challenge.html#faq">
                 Voting & Participation
             </a>
 
-            <a href="challenges.html#faq">
+            <a href="challenge.html#faq">
                 Image Ownership
             </a>
 
-            <a href="challenges.html#faq">
+            <a href="challenge.html#faq">
                 Help & FAQ
             </a>
 
