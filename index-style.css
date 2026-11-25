@@ -2944,3 +2944,305 @@ dialog::backdrop { background: #000d; }
     }
 }
 
+
+
+/* =========================================
+   DISCOVER PHOTO DETAILS DIALOG
+========================================= */
+
+#siteDialog.photo-preview-dialog {
+    box-sizing: border-box;
+    width: min(680px, calc(100vw - 24px));
+    max-height: 90dvh;
+    padding: 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    border: 1px solid #d8d5cb;
+    border-radius: 18px;
+
+    background: #f4f1e8;
+    color: #111;
+}
+
+/* Title stays visible while scrolling */
+
+#siteDialog.photo-preview-dialog .dialog-heading {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+
+    gap: 16px;
+    margin: 0;
+    padding: 18px 20px;
+
+    border-bottom: 1px solid #dedbd1;
+    background: #f4f1e8;
+}
+
+#siteDialog.photo-preview-dialog .dialog-heading h2 {
+    min-width: 0;
+    margin: 0;
+
+    font-size: clamp(18px, 4.5vw, 24px);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+
+    overflow-wrap: anywhere;
+}
+
+#siteDialog.photo-preview-dialog #closeSiteDialog {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    color: #111;
+    cursor: pointer;
+}
+
+/* Dialog content */
+
+#siteDialog.photo-preview-dialog #siteDialogBody {
+    padding: 18px 20px 24px;
+}
+
+/* Preserve the complete photograph */
+
+#siteDialog.photo-preview-dialog .dialog-photo {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-height: 48dvh;
+    margin: 0 0 18px;
+
+    border-radius: 12px;
+    background: #e5e1d7;
+
+    object-fit: contain;
+}
+
+/* Photographer information */
+
+#siteDialog.photo-preview-dialog .discover-dialog-creator {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+
+    column-gap: 12px;
+    row-gap: 3px;
+    margin: 0 0 14px;
+}
+
+#siteDialog.photo-preview-dialog .discover-dialog-creator img {
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid #dedbd1;
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+#siteDialog.photo-preview-dialog .discover-dialog-creator strong {
+    grid-column: 2;
+
+    font-size: 15px;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+}
+
+#siteDialog.photo-preview-dialog .discover-dialog-creator span {
+    grid-column: 2;
+
+    font-size: 12px;
+    line-height: 1.5;
+    color: #68685f;
+
+    overflow-wrap: anywhere;
+}
+
+/* Captions and supporting text */
+
+#siteDialog.photo-preview-dialog .dialog-copy {
+    margin: 0 0 16px;
+
+    font-size: 13px;
+    line-height: 1.65;
+    color: #68685f;
+}
+
+/* Like, Save and Follow */
+
+#siteDialog.photo-preview-dialog .dialog-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+    margin: 18px 0;
+    padding-top: 16px;
+
+    border-top: 1px solid #dedbd1;
+}
+
+#siteDialog.photo-preview-dialog .dialog-controls > button,
+#siteDialog.photo-preview-dialog .dialog-controls > a {
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 44px;
+
+    margin: 0;
+    padding: 10px 12px;
+
+    border: 1px solid #d5d1c6;
+    border-radius: 999px;
+
+    background: transparent;
+    color: #111;
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.35;
+
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease;
+}
+
+/* Active Like, Save or Follow */
+
+#siteDialog.photo-preview-dialog
+.dialog-controls > button[aria-pressed="true"] {
+    background: #e7eecb;
+    border-color: #82963d;
+    color: #233000;
+}
+
+/* More photographs button */
+
+#siteDialog.photo-preview-dialog
+.dialog-controls > [aria-controls="discoverMoreWork"] {
+    grid-column: 1 / -1;
+
+    background: #111;
+    border-color: #111;
+    color: #fff;
+}
+
+/* Full profile button */
+
+#siteDialog.photo-preview-dialog
+.dialog-controls > :last-child {
+    grid-column: 1 / -1;
+
+    background: #d0f500;
+    border-color: #d0f500;
+    color: #111;
+}
+
+#siteDialog.photo-preview-dialog
+.dialog-controls > :hover {
+    border-color: #798646;
+}
+
+/* Keyboard focus */
+
+#siteDialog.photo-preview-dialog button:focus-visible,
+#siteDialog.photo-preview-dialog a:focus-visible {
+    outline: 3px solid #718900;
+    outline-offset: 3px;
+}
+
+/* Expanded photographer gallery */
+
+#siteDialog.photo-preview-dialog .discover-more-work {
+    margin: 20px 0;
+}
+
+#siteDialog.photo-preview-dialog .discover-more-work h3 {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+#siteDialog.photo-preview-dialog .discover-work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+    overflow: visible;
+    padding: 0;
+}
+
+#siteDialog.photo-preview-dialog .discover-work-item img {
+    height: 140px;
+}
+
+/* Existing sample-image attribution */
+
+#siteDialog.photo-preview-dialog
+#siteDialogBody > .dialog-copy:last-child {
+    padding-top: 12px;
+
+    border-top: 1px solid #dedbd1;
+
+    font-size: 11px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    #siteDialog.photo-preview-dialog {
+        max-height: 88dvh;
+        border-radius: 14px;
+    }
+
+    #siteDialog.photo-preview-dialog .dialog-heading {
+        padding: 12px 14px;
+    }
+
+    #siteDialog.photo-preview-dialog #siteDialogBody {
+        padding: 14px 14px 20px;
+    }
+
+    #siteDialog.photo-preview-dialog .dialog-photo {
+        max-height: 38dvh;
+    }
+
+    #siteDialog.photo-preview-dialog .dialog-controls {
+        gap: 8px;
+    }
+
+    #siteDialog.photo-preview-dialog .discover-work-item img {
+        height: 110px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    #siteDialog.photo-preview-dialog .dialog-controls > * {
+        transition: none;
+    }
+}

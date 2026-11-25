@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Join Snapx. Discover photography and connect with its creators."
+    >
+
+    <title>Join Snapx</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="Login.css">
+    <script src="Login.js" defer></script>
+</head>
+
+<body>
+    <header class="auth-header">
+        <a class="auth-logo" href="index.html" aria-label="Snapx home">
+            snap<span>X</span>
+        </a>
+
+        <a class="back-link" href="index.html">
+            Back to Discover ↗
+        </a>
+    </header>
+
+    <main class="auth-main">
+        <div class="mobile-switch" aria-label="Choose a form">
+            <button
+                type="button"
+                data-mode="login"
+                aria-controls="loginPanel"
+            >
+                Log in
+            </button>
+
+            <button
+                type="button"
+                data-mode="signup"
+                aria-controls="signupPanel"
+            >
+                Sign up
+            </button>
+        </div>
+
+        <div class="auth-card" id="authCard" data-view="login">
+            <!-- LOGIN FORM -->
+            <section
+                class="form-panel login-panel"
+                id="loginPanel"
+                aria-labelledby="loginHeading"
+            >
+                <p class="eyebrow">WELCOME BACK</p>
+
+                <h1 id="loginHeading" tabindex="-1">
+                    Back to your<br>creative world.
+                </h1>
+
+                <p class="form-description">
+                    Your next inspiration is waiting.
+                </p>
+
+                <form id="loginForm">
+                    <label class="field">
+                        <span>Email address</span>
+
+                        <input
+                            name="email"
+                            type="email"
+                            autocomplete="username"
+                            placeholder="you@example.com"
+                            maxlength="254"
+                            required
+                        >
+                    </label>
+
+                    <label class="field">
+                        <span>Password</span>
+
+                        <span class="password-field">
+                            <input
+                                id="loginPassword"
+                                name="password"
+                                type="password"
+                                autocomplete="current-password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                            <button
+                                class="password-toggle"
+                                type="button"
+                                data-password="loginPassword"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+                        </span>
+                    </label>
+
+                    <p class="form-error" role="alert"></p>
+
+                    <button class="submit-button" type="submit">
+                        Log in
+                        <span aria-hidden="true">↗</span>
+                    </button>
+                </form>
+
+                <p class="form-switch">
+                    New to Snapx?
+                    <button type="button" data-mode="signup">
+                        Join the community
+                    </button>
+                </p>
+            </section>
+
+            <!-- SIGN-UP FORM -->
+            <section
+                class="form-panel signup-panel"
+                id="signupPanel"
+                aria-labelledby="signupHeading"
+                inert
+                aria-hidden="true"
+            >
+                <p class="eyebrow">YOUR PERSPECTIVE BELONGS HERE</p>
+
+                <h1 id="signupHeading" tabindex="-1">
+                    Make room for<br>your perspective.
+                </h1>
+
+                <p class="form-description">
+                    Meet creators. Share stories. Learn together.
+                </p>
+
+                <form id="signupForm">
+                    <label class="field">
+                        <span>Display name</span>
+
+                        <input
+                            name="displayName"
+                            type="text"
+                            autocomplete="nickname"
+                            placeholder="What should we call you?"
+                            minlength="2"
+                            maxlength="40"
+                            required
+                        >
+                    </label>
+
+                    <label class="field">
+                        <span>Email address</span>
+
+                        <input
+                            name="email"
+                            type="email"
+                            autocomplete="username"
+                            placeholder="you@example.com"
+                            maxlength="254"
+                            required
+                        >
+                    </label>
+
+                    <label class="field">
+                        <span>Password</span>
+
+                        <span class="password-field">
+                            <input
+                                id="signupPassword"
+                                name="password"
+                                type="password"
+                                autocomplete="new-password"
+                                placeholder="At least 8 characters"
+                                minlength="8"
+                                aria-describedby="passwordHint"
+                                required
+                            >
+
+                            <button
+                                class="password-toggle"
+                                type="button"
+                                data-password="signupPassword"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+                        </span>
+
+                        <small id="passwordHint">
+                            Use at least 8 characters.
+                        </small>
+                    </label>
+
+                    <label class="field">
+                        <span>Confirm password</span>
+
+                        <span class="password-field">
+                            <input
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                type="password"
+                                autocomplete="new-password"
+                                placeholder="Enter your password again"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                class="password-toggle"
+                                type="button"
+                                data-password="confirmPassword"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+                        </span>
+                    </label>
+
+                    <p class="form-error" role="alert"></p>
+
+                    <button class="submit-button" type="submit">
+                        Join Snapx
+                        <span aria-hidden="true">↗</span>
+                    </button>
+                </form>
+
+                <p class="form-switch">
+                    Already part of Snapx?
+                    <button type="button" data-mode="login">
+                        Log in
+                    </button>
+                </p>
+            </section>
+
+            <!-- SLIDING PANEL -->
+            <aside class="sliding-panel" aria-label="Welcome to Snapx">
+                <div class="panel-mark" aria-hidden="true">X</div>
+
+                <p class="panel-eyebrow">SEE. LEARN. CREATE.</p>
+
+                <h2 id="panelHeading">
+                    A fresh frame.<br>A new connection.
+                </h2>
+
+                <p id="panelDescription">
+                    Join a community that sees things differently.
+                </p>
+
+                <button
+                    class="panel-button"
+                    id="panelSwitch"
+                    type="button"
+                    data-mode="signup"
+                >
+                    Create an account ↗
+                </button>
+
+                <span class="panel-footnote">
+                    For phone photographers and camera lovers alike.
+                </span>
+            </aside>
+        </div>
+
+        <div class="demo-message" id="demoMessage" role="status"></div>
+
+        <a
+            class="demo-continue"
+            id="demoContinue"
+            href="index.html"
+            hidden
+        >
+            Continue exploring Snapx ↗
+        </a>
+
+        <p class="demo-notice">
+            Frontend preview · No accounts are created.
+            Passwords are never saved or sent.
+        </p>
+    </main>
+
+    <footer class="auth-footer">
+        <span>© <span id="currentYear"></span> Snapx</span>
+        <a href="index.html">Explore as a guest ↗</a>
+    </footer>
+</body>
+</html>

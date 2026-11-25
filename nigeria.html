@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="description"
+        content="Explore Nigeria’s communities, culture and heritage through Snapx documentaries and photographs."
+    >
+
+    <title>Nigeria | Snapx</title>
+
+    <link rel="stylesheet" href="nigeria.css">
+
+    <!-- Your existing shared Culture catalogue must load first. -->
+<script src="discovery-culture.js" defer></script>
+<script src="nigeria-card-photos.js" defer></script>
+<script src="nigeria.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">
+        Skip to content
+    </a>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+        <div class="header-group">
+            <button
+                class="icon-button"
+                id="menuButton"
+                type="button"
+                aria-label="Open navigation"
+                aria-controls="navigation"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <a class="logo" href="index.html">
+                snap<span>X</span>
+            </a>
+        </div>
+
+        <div class="header-group">
+            <button
+                class="icon-button"
+                id="searchButton"
+                type="button"
+                aria-label="Search Nigeria stories"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                >
+                    <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                </svg>
+            </button>
+
+            <button
+                class="avatar"
+                id="profileButton"
+                type="button"
+                aria-label="Edit local profile"
+            >
+                ?
+            </button>
+        </div>
+    </header>
+
+    <!-- LEFT NAVIGATION -->
+
+    <dialog
+        class="nav-drawer"
+        id="navigation"
+        aria-labelledby="navigationTitle"
+    >
+        <div class="dialog-heading">
+            <h2 id="navigationTitle">
+                Explore Snapx
+            </h2>
+
+            <button
+                class="icon-button"
+                type="button"
+                data-close="navigation"
+                aria-label="Close navigation"
+            >
+                ×
+            </button>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Discover</a>
+            <a href="explore.html">Explore photography</a>
+
+            <a href="nigeria.html" aria-current="page">
+                Nigeria
+            </a>
+
+            <a href="culture.html">Culture gallery</a>
+            <a href="community.html">Community</a>
+            <a href="challenge.html">Challenges</a>
+            <a href="library.html">My Library</a>
+            <a href="shop.html">Shop resources</a>
+        </nav>
+    </dialog>
+
+    <!-- MAIN CONTENT -->
+
+    <main id="main" class="container">
+        <div id="browseView">
+            <!-- HERO -->
+
+            <section
+    class="nigeria-hero heritage-hero"
+    aria-labelledby="heroTitle"
+>
+    <!-- HERO TEXT -->
+
+    <div class="hero-copy">
+        <p class="eyebrow">
+            NIGERIA / CULTURE & HERITAGE
+        </p>
+
+        <h1 id="heroTitle">
+            Nigeria’s living heritage.<br>
+            <em>A visual journey.</em>
+        </h1>
+
+        <p>
+            Discover the people, places and traditions
+            behind the frame.
+        </p>
+
+        <div class="heritage-hero-actions">
+            <a
+                class="hero-explore-button"
+                href="#featuredSection"
+            >
+                Explore communities
+            </a>
+
+            <a
+                class="hero-gallery-link"
+                href="culture.html"
+            >
+                Culture gallery
+            </a>
+        </div>
+    </div>
+
+    <!-- IMAGE CAROUSEL -->
+
+    <div
+        class="hero-carousel"
+        id="nigeriaHeroCarousel"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="A few of Nigeria’s communities"
+    >
+        <div class="hero-carousel-window">
+            <div
+                class="hero-carousel-track"
+                id="heroCarouselTrack"
+            >
+                <!-- SLIDE 1: YORUBA -->
+
+                <figure
+                    class="hero-slide"
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label="1 of 4: Yorùbá"
+                >
+                    <img
+                        src="nigeria-hero/yoruba-hero.jpg"
+                        alt="A woman in Yorùbá traditional clothing"
+                        width="960"
+                        height="640"
+                        fetchpriority="high"
+                        decoding="async"
+                    >
+
+                    <figcaption>
+                        <a
+                            class="hero-community-link"
+                            href="#story=yoruba"
+                        >
+                            Yorùbá
+
+                            <span>
+                                Dress & identity
+                            </span>
+                        </a>
+
+                        <p>
+                            Photo:
+
+                            <a
+                                href="https://commons.wikimedia.org/wiki/File:A_Yoruba_woman_garbed_in_traditional_clothing.jpg"
+                            >
+                                Oramfe
+                            </a>
+
+                            ·
+
+                            <a
+                                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                            >
+                                CC BY-SA 4.0
+                            </a>
+                        </p>
+                    </figcaption>
+                </figure>
+
+                <!-- SLIDE 2: HAUSA -->
+
+                <figure
+                    class="hero-slide"
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label="2 of 4: Hausa"
+                    aria-hidden="true"
+                    inert
+                >
+                    <img
+                        data-src="nigeria-hero/hausa-hero2.jpg"
+                        alt="A rider in ceremonial clothing on a decorated horse, catalogued as Hausa Royalty"
+                        width="960"
+                        height="640"
+                        decoding="async"
+                    >
+
+                    <figcaption>
+                        <a
+                            class="hero-community-link"
+                            href="#story=hausa"
+                        >
+                            Hausa
+
+                            <span>
+                                Culture in the frame
+                            </span>
+                        </a>
+
+                        <p>
+                            Photo:
+
+                            <a
+                                href="https://commons.wikimedia.org/wiki/File:Hausa_Royalty.jpg"
+                            >
+                                Ibrahimmusa4
+                            </a>
+
+                            ·
+
+                            <a
+                                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                            >
+                                CC BY-SA 4.0
+                            </a>
+                        </p>
+                    </figcaption>
+                </figure>
+
+                <!-- SLIDE 3: IGBO -->
+
+                <figure
+                    class="hero-slide"
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label="3 of 4: Igbo"
+                    aria-hidden="true"
+                    inert
+                >
+                    <img
+                        data-src="nigeria-hero/igbo-hero.jpg"
+                        alt="An Igbo family wearing traditional attire"
+                        width="960"
+                        height="640"
+                        decoding="async"
+                    >
+
+                    <figcaption>
+                        <a
+                            class="hero-community-link"
+                            href="#story=igbo"
+                        >
+                            Igbo
+
+                            <span>
+                                Family & shared identity
+                            </span>
+                        </a>
+
+                        <p>
+                            Photo:
+
+                            <a
+                                href="https://commons.wikimedia.org/wiki/File:Igbo_family_in_traditional_attire.jpg"
+                            >
+                                Jerry Emeka Obi
+                            </a>
+
+                            ·
+
+                            <a
+                                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                            >
+                                CC BY-SA 4.0
+                            </a>
+                        </p>
+                    </figcaption>
+                </figure>
+
+                <!-- SLIDE 4: FULANI -->
+
+                <figure
+                    class="hero-slide"
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label="4 of 4: Fulani"
+                    aria-hidden="true"
+                    inert
+                >
+                    <img
+                        data-src="nigeria-hero/fulani.jpg"
+                        alt="A performance catalogued as Fulani cultural dance in Nigeria"
+                        width="960"
+                        height="640"
+                        decoding="async"
+                    >
+
+                    <figcaption>
+                        <a
+                            class="hero-community-link"
+                            href="#story=fulani"
+                        >
+                            Fulani
+
+                            <span>
+                                Performance & gathering
+                            </span>
+                        </a>
+
+                        <p>
+                            Photo:
+
+                            <a
+                                href="https://commons.wikimedia.org/wiki/File:Fulani_cultural_dance.jpg"
+                            >
+                                ZinariMultimedialtd
+                            </a>
+
+                            ·
+
+                            <a
+                                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                            >
+                                CC BY-SA 4.0
+                            </a>
+                        </p>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <!-- CAROUSEL CONTROLS -->
+
+        <div class="hero-carousel-controls">
+            <button
+                type="button"
+                id="heroPrevious"
+                aria-label="Previous community photograph"
+            >
+                Previous
+            </button>
+
+            <div
+                class="hero-carousel-dots"
+                aria-label="Choose a photograph"
+            >
+                <button
+                    type="button"
+                    data-hero-slide="0"
+                    aria-label="Show Yorùbá photograph"
+                    aria-pressed="true"
+                ></button>
+
+                <button
+                    type="button"
+                    data-hero-slide="1"
+                    aria-label="Show Hausa photograph"
+                    aria-pressed="false"
+                ></button>
+
+                <button
+                    type="button"
+                    data-hero-slide="2"
+                    aria-label="Show Igbo photograph"
+                    aria-pressed="false"
+                ></button>
+
+                <button
+                    type="button"
+                    data-hero-slide="3"
+                    aria-label="Show Fulani photograph"
+                    aria-pressed="false"
+                ></button>
+            </div>
+
+            <button
+                type="button"
+                id="heroNext"
+                aria-label="Next community photograph"
+            >
+                Next
+            </button>
+
+            <button
+                type="button"
+                id="heroPlayPause"
+                aria-label="Pause automatic slideshow"
+            >
+                Pause
+            </button>
+        </div>
+
+        <p
+            class="sr-only"
+            id="heroSlideStatus"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+        <p class="hero-image-note">
+            A few starting points in a diverse country.
+            Images cropped for display.
+        </p>
+    </div>
+</section>
+            <!-- COMPACT BROWSE TOOLBAR -->
+<section
+    class="toolbar"
+    aria-label="Find Nigeria stories"
+>
+    <div class="toolbar-row">
+        <button
+            class="browse-button"
+            id="browseNigeria"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="nigeriaBrowser"
+            aria-expanded="false"
+        >
+            Browse Nigeria
+            <span aria-hidden="true">⌄</span>
+        </button>
+
+        <label
+            class="sr-only"
+            for="storySearch"
+        >
+            Search communities and stories
+        </label>
+
+        <input
+            id="storySearch"
+            type="search"
+            placeholder="Search communities, states or stories…"
+        >
+
+        <button
+            class="quiet-button"
+            id="resetFilters"
+            type="button"
+        >
+            Reset
+        </button>
+    </div>
+
+    <p
+        class="selection-trail"
+        id="activeTrail"
+    ></p>
+
+    <p
+        class="result-status"
+        id="resultStatus"
+        role="status"
+        aria-live="polite"
+    ></p>
+</section>
+
+<!-- PINNED COMMUNITIES -->
+
+            <section
+                id="featuredSection"
+                aria-labelledby="featuredTitle"
+            >
+                <div class="section-heading">
+                    <h2 id="featuredTitle">
+                        Featured communities
+                    </h2>
+
+                    <span>Three starting points</span>
+                </div>
+
+                <div
+                    class="card-grid featured-grid"
+                    id="featuredGrid"
+                ></div>
+            </section>
+
+            <!-- ADDITIONAL COMMUNITIES -->
+
+            <section
+                id="communitiesSection"
+                aria-labelledby="communitiesTitle"
+            >
+                <div class="section-heading">
+                    <h2 id="communitiesTitle">
+                        More communities to explore
+                    </h2>
+
+                    <span id="communityCount"></span>
+                </div>
+
+                <p class="section-note">
+                    An expanding collection of introductions and
+                    documentary chapters. State associations are
+                    non-exclusive.
+                </p>
+
+                <div
+                    class="card-grid"
+                    id="communityGrid"
+                ></div>
+            </section>
+
+            <!-- CULTURE PHOTOGRAPHS AND PLACE STORIES -->
+
+            <section
+                id="photosSection"
+                aria-labelledby="photosTitle"
+            >
+                <div class="section-heading">
+                    <h2 id="photosTitle">
+                        Places & visual stories
+                    </h2>
+
+                    <span id="photoCount"></span>
+                </div>
+
+                <div
+                    class="card-grid"
+                    id="photoGrid"
+                ></div>
+            </section>
+
+            <!-- EMPTY STATE -->
+
+            <section
+                class="empty-state"
+                id="emptyState"
+                hidden
+            >
+                <h2>This chapter is still to come.</h2>
+
+                <p>
+                    No published entries match these filters.
+                    Try another state, category or search.
+                </p>
+
+                <button
+                    class="primary-button"
+                    id="emptyReset"
+                    type="button"
+                >
+                    Show all communities
+                </button>
+            </section>
+        </div>
+
+        <!-- FULL READING VIEW -->
+
+        <article
+            id="reader"
+            class="reader"
+            hidden
+        ></article>
+    </main>
+
+    <!-- BRANCHING BROWSER -->
+
+    <dialog
+        id="nigeriaBrowser"
+        class="branch-browser"
+        aria-labelledby="browserTitle"
+    >
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">
+                    EXPLORE NIGERIA
+                </p>
+
+                <h2 id="browserTitle">
+                    Follow your curiosity.
+                </h2>
+            </div>
+
+            <button
+                class="icon-button"
+                id="closeBrowser"
+                type="button"
+                aria-label="Close browse menu"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="browser-tools">
+            <button
+                class="quiet-button"
+                id="browserBack"
+                type="button"
+                hidden
+            >
+                Back one level
+            </button>
+
+            <p
+                id="browserTrail"
+                role="status"
+                aria-live="polite"
+            ></p>
+        </div>
+
+        <div
+            class="branch-columns"
+            id="branchColumns"
+            data-step="1"
+        >
+            <section
+                class="branch-level"
+                data-level="1"
+            >
+                <h3 id="zoneHeading" tabindex="-1">
+                    Choose a zone
+                </h3>
+
+                <div
+                    id="zoneOptions"
+                    class="branch-options"
+                ></div>
+            </section>
+
+            <section
+                class="branch-level"
+                data-level="2"
+                id="stateBranch"
+                hidden
+            >
+                <h3 id="stateHeading" tabindex="-1">
+                    Choose a state
+                </h3>
+
+                <div
+                    id="stateOptions"
+                    class="branch-options"
+                ></div>
+            </section>
+
+            <section
+                class="branch-level"
+                data-level="3"
+                id="categoryBranch"
+                hidden
+            >
+                <h3 id="categoryHeading" tabindex="-1">
+                    Choose a category
+                </h3>
+
+                <div
+                    id="categoryOptions"
+                    class="branch-options"
+                ></div>
+            </section>
+        </div>
+
+        <p class="dialog-note">
+            Choose a category to apply.
+            Closing the menu leaves your current filters unchanged.
+        </p>
+    </dialog>
+
+    <!-- SHARED LOCAL PROFILE -->
+
+    <dialog
+        id="profileDialog"
+        class="profile-dialog"
+        aria-labelledby="profileTitle"
+    >
+        <div class="dialog-heading">
+            <h2 id="profileTitle">
+                Your local profile
+            </h2>
+
+            <button
+                class="icon-button"
+                type="button"
+                data-close="profileDialog"
+                aria-label="Close profile"
+            >
+                ×
+            </button>
+        </div>
+
+        <p>
+            This browser display name is not an online account.
+        </p>
+
+        <form id="profileForm">
+            <label for="profileName">
+                Display name
+            </label>
+
+            <input
+                id="profileName"
+                maxlength="60"
+                autocomplete="nickname"
+                required
+            >
+
+            <p
+                id="profileFeedback"
+                role="status"
+            ></p>
+
+            <button
+                class="primary-button"
+                type="submit"
+            >
+                Save name
+            </button>
+        </form>
+    </dialog>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+        <div class="container footer-layout">
+            <div>
+                <a class="logo" href="index.html">
+                    snap<span>X</span>
+                </a>
+
+                <p>Frame the unseen.</p>
+            </div>
+
+            <nav aria-label="Discover">
+                <h2>Discover</h2>
+
+                <a href="index.html">Photography</a>
+                <a href="explore.html">Explore</a>
+                <a href="culture.html">Culture gallery</a>
+                <a href="nigeria.html">Nigeria</a>
+            </nav>
+
+            <nav aria-label="Community">
+                <h2>Connect</h2>
+
+                <a href="community.html">Community</a>
+                <a href="challenge.html">Challenges</a>
+                <a href="library.html">My Library</a>
+            </nav>
+
+            <nav aria-label="Learning resources">
+                <h2>Keep learning</h2>
+
+                <a href="community.html#photographers">
+                    Photographers
+                </a>
+
+                <a href="shop.html">
+                    Resources
+                </a>
+
+                <a href="product.html?id=golden-hour-kit">
+                    Golden Hour kit
+                </a>
+            </nav>
+
+            <p class="copyright">
+                © <span id="year"></span> Snapx
+            </p>
+        </div>
+    </footer>
+
+    <p
+        id="notice"
+        class="notice"
+        role="status"
+        aria-live="polite"
+    ></p>
+</body>
+</html>

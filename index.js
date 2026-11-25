@@ -247,7 +247,124 @@ try {
 } catch {
     // Continue with in-memory state.
 }
+/* ================= SHARED LOCAL PROFILE ================= */
 
+const sharedProfileKey = "snapx-shared-profile";
+const campaignProfileKey = "snapx-campaign-demo-v1";
+
+function readProfileData(key) {
+    const value = JSON.parse(
+        localStorage.getItem(key) || "null"
+    );
+
+    return (
+        value &&
+        typeof value === "object" &&
+        !Array.isArray(value)
+    ) ? value : null;
+}
+
+function cleanProfileName(value) {
+    return typeof value === "string"
+        ? value.trim().slice(0, 60)
+        : "";
+}
+
+function readSharedProfile() {
+    try {
+        const shared = readProfileData(sharedProfileKey);
+
+        // An empty name means the profile was deliberately removed.
+        if (shared && typeof shared.name === "string") {
+            const name = cleanProfileName(shared.name);
+
+            return name ? { name } : null;
+        }
+
+        // Preserve an older name when no shared profile exists yet.
+        const name =
+            cleanProfileName(state.profile?.name) ||
+            cleanProfileName(
+                readProfileData(campaignProfileKey)?.profile?.name
+            );
+
+        if (name) {
+            localStorage.setItem(
+                sharedProfileKey,
+                JSON.stringify({ name })
+            );
+        }
+
+        return name ? { name } : null;
+    } catch {
+        return state.profile;
+    }
+}
+
+function saveSharedProfile(value) {
+    const name = cleanProfileName(value);
+
+    state.profile = name ? { name } : null;
+
+    // Preserve the existing likes, saved photos, and follows.
+    let saved = persist();
+
+    try {
+        localStorage.setItem(
+            sharedProfileKey,
+            JSON.stringify({ name })
+        );
+    } catch {
+        saved = false;
+    }
+
+    // Keep older Challenge profile data compatible.
+    try {
+        const campaign =
+            readProfileData(campaignProfileKey) || {};
+
+        campaign.profile = state.profile;
+
+        localStorage.setItem(
+            campaignProfileKey,
+            JSON.stringify(campaign)
+        );
+    } catch {
+        saved = false;
+    }
+
+    return saved;
+}
+
+function refreshSharedProfile() {
+    const profile = readSharedProfile();
+
+    const nextName = profile?.name || "";
+    const currentName = state.profile?.name || "";
+
+    if (nextName === currentName) return;
+
+    state.profile = profile;
+
+    render();
+}
+
+// Use the shared profile when the homepage first loads.
+state.profile = readSharedProfile();
+
+// Update when another tab changes or removes the shared profile.
+window.addEventListener("storage", event => {
+    if (
+        event.key === sharedProfileKey ||
+        event.key === null
+    ) {
+        refreshSharedProfile();
+    }
+});
+
+// Recheck when returning to the homepage.
+window.addEventListener("pageshow", refreshSharedProfile);
+window.addEventListener("focus", refreshSharedProfile);
 // Share follows with the earlier Community page.
 
 try {
@@ -334,9 +451,10 @@ function personFor(photo) {
 /* ================= SHARED DIALOG ================= */
 
 function openDialog(title) {
+    $("siteDialog").classList.remove("photo-preview-dialog");
+
     cleanupUploadDraft?.();
     lastFocus = document.activeElement;
-
     $("siteDialogTitle").textContent = title;
     $("siteDialogBody").replaceChildren();
 
@@ -846,6 +964,7 @@ function openPhoto(id, expandWork = false) {
 
     openDialog(photo.title);
 
+    $("siteDialog").classList.add("photo-preview-dialog");
     const creator = personFor(photo);
 
     /* CREATOR INFORMATION */
@@ -1297,10 +1416,15 @@ $("siteDialogBody").append(shortcuts);
             return;
         }
 
-        state.profile = { name };
+       const saved = saveSharedProfile(name);
 
-        render();
-        saveAction("Profile updated.");
+render();
+
+notify(
+    saved
+        ? "Profile updated across Snapx in this browser."
+        : "Profile updated for this visit; browser storage could not be fully updated."
+);
 
         $("siteDialog").close();
     });
@@ -1310,10 +1434,15 @@ $("siteDialogBody").append(shortcuts);
     if (state.profile) {
         $("siteDialogBody").append(
             button("Remove local profile", "filter-button", () => {
-                state.profile = null;
+    const saved = saveSharedProfile("");
 
-                render();
-                saveAction("Local profile removed.");
+render();
+
+notify(
+    saved
+        ? "Local profile removed across Snapx in this browser."
+        : "Profile removed for this visit; browser storage could not be fully updated."
+);
 
                 $("siteDialog").close();
             })
